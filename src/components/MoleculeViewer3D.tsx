@@ -489,6 +489,33 @@ export default function MoleculeViewer3D({
     setIsDragging(false);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length === 1) {
+      setIsDragging(true);
+      const touch = e.touches[0];
+      dragStart.current = { x: touch.clientX, y: touch.clientY };
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (isDragging && e.touches.length === 1) {
+      const touch = e.touches[0];
+      const dx = touch.clientX - dragStart.current.x;
+      const dy = touch.clientY - dragStart.current.y;
+
+      setRotation((prev) => ({
+        x: prev.x - dy * 0.007,
+        y: prev.y + dx * 0.007,
+      }));
+
+      dragStart.current = { x: touch.clientX, y: touch.clientY };
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+  };
+
   return (
     <div className={`border rounded-xl overflow-hidden relative flex flex-col shadow-xs transition-colors duration-200 ${
       isDark ? "bg-[#18181b] border-zinc-800 text-slate-100" : "bg-white border-slate-200 text-slate-800"
@@ -544,11 +571,14 @@ export default function MoleculeViewer3D({
       {/* Canvas container */}
       <div
         ref={containerRef}
-        className="relative flex-grow cursor-grab active:cursor-grabbing select-none overflow-hidden"
+        className="relative flex-grow cursor-grab active:cursor-grabbing select-none overflow-hidden touch-none"
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
         <canvas ref={canvasRef} className="w-full block" />
 
