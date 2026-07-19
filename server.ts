@@ -32,9 +32,10 @@ app.use((req, res, next) => {
 });
 
 // Initialize Gemini API Client
-const geminiApiKey = process.env.GEMINI_API_KEY || "";
+const rawApiKey = process.env.GEMINI_API_KEY || "";
+const geminiApiKey = rawApiKey && rawApiKey !== "MY_GEMINI_API_KEY" && rawApiKey !== "YOUR_API_KEY" ? rawApiKey : "";
 const ai = new GoogleGenAI({
-  apiKey: geminiApiKey,
+  apiKey: geminiApiKey || "DUMMY_KEY_FALLBACK",
   httpOptions: {
     headers: {
       "User-Agent": "aistudio-build",
@@ -123,13 +124,21 @@ function getDb() {
   try {
     if (!fs.existsSync(DB_FILE)) {
       fs.writeFileSync(DB_FILE, JSON.stringify(defaultDb, null, 2));
-      return defaultDb;
+      return JSON.parse(JSON.stringify(defaultDb));
     }
     const data = fs.readFileSync(DB_FILE, "utf-8");
-    return JSON.parse(data);
+    const parsed = JSON.parse(data);
+    
+    // Defensive check to prevent undefined arrays crashing the server
+    if (!parsed.users) parsed.users = [...defaultDb.users];
+    if (!parsed.predictions) parsed.predictions = [...defaultDb.predictions];
+    if (!parsed.docking) parsed.docking = [...defaultDb.docking];
+    if (!parsed.logs) parsed.logs = [...defaultDb.logs];
+    
+    return parsed;
   } catch (err) {
     console.error("Error reading db.json, returning defaults:", err);
-    return defaultDb;
+    return JSON.parse(JSON.stringify(defaultDb));
   }
 }
 
@@ -164,7 +173,7 @@ app.get("/api/health", (req, res) => {
 
 // 2. Authentication API
 app.post("/api/auth/register", (req, res) => {
-  const { email, password, name, role } = req.body;
+  const { email, password, name, role } = req.body || {};
   if (!email || !password || !name) {
     return res.status(400).json({ error: "Email, password, and name are required." });
   }
@@ -194,7 +203,7 @@ app.post("/api/auth/register", (req, res) => {
 });
 
 app.post("/api/auth/login", (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
   if (!email || !password) {
     return res.status(400).json({ error: "Email and password are required." });
   }
@@ -218,7 +227,7 @@ app.post("/api/auth/login", (req, res) => {
 
 // 3. AI Drug-Drug Interaction Predictor
 app.post("/api/predict", async (req, res) => {
-  const { drugA, drugB, userId } = req.body;
+  const { drugA, drugB, userId } = req.body || {};
   if (!drugA || !drugB) {
     return res.status(400).json({ error: "Both Drug A and Drug B must be provided." });
   }
@@ -648,7 +657,7 @@ The JSON object must match this schema exactly:
 // 4. Molecular Docking Engine Simulation
 app.post("/api/dock", (req, res) => {
   try {
-    const { proteinId, ligandId, gridBox, userId } = req.body;
+    const { proteinId, ligandId, gridBox, userId } = req.body || {};
     if (!proteinId || !ligandId) {
       return res.status(400).json({ error: "Protein ID (PDB) and Ligand ID are required." });
     }
@@ -856,10 +865,18 @@ Successful docking completion. Interacting residues identified in active site ca
 // 5. Get History List
 app.get("/api/history", (req, res) => {
   const db = getDb();
-  // Return predictions and docking history sorted by timestamp
+  // Return predictions and docking history sorted by timestamp safely
   res.json({
-    predictions: [...db.predictions].sort((a, b) => b.timestamp.localeCompare(a.timestamp)),
-    docking: [...db.docking].sort((a, b) => b.timestamp.localeCompare(a.timestamp)),
+    predictions: [...(db.predictions || [])].sort((a, b) => {
+      const tA = a?.timestamp || "";
+      const tB = b?.timestamp || "";
+      return tB.localeCompare(tA);
+    }),
+    docking: [...(db.docking || [])].sort((a, b) => {
+      const tA = a?.timestamp || "";
+      const tB = b?.timestamp || "";
+      return tB.localeCompare(tA);
+    }),
   });
 });
 
@@ -892,18 +909,18 @@ app.delete("/api/history/:type/:id", (req, res) => {
 // 7. Stats API
 app.get("/api/stats", (req, res) => {
   const db = getDb();
-  const totalPredictions = db.predictions.length;
-  const totalDocking = db.docking.length;
+  const totalPredictions = (db.predictions || []).length;
+  const totalDocking = (db.docking || []).length;
 
   // Calculate severe interactions
-  const severeCount = db.predictions.filter(
-    (p) => p.severity === "Contraindicated" || p.severity === "Major"
+  const severeCount = (db.predictions || []).filter(
+    (p) => p && (p.severity === "Contraindicated" || p.severity === "Major")
   ).length;
 
-  // Calculate average docking affinity
+  // Calculate average docking affinity safely
   const averageAffinity =
-    db.docking.length > 0
-      ? db.docking.reduce((sum, d) => sum + d.bindingAffinity, 0) / db.docking.length
+    totalDocking > 0
+      ? (db.docking || []).reduce((sum, d) => sum + (d && typeof d.bindingAffinity === "number" ? d.bindingAffinity : 0), 0) / totalDocking
       : 0;
 
   res.json({
@@ -922,7 +939,7 @@ app.get("/api/admin/logs", (req, res) => {
 
 // 9. Simulate Dataset updates
 app.post("/api/admin/datasets", (req, res) => {
-  const { datasetName, version } = req.body;
+  const { datasetName, version } = req.body || {};
   addLog("info", `Dataset updated: ${datasetName || "Primary DDI Model"} (v${version || "2.4.1"})`);
   res.json({ success: true, message: "Dataset and chemical matrices successfully synchronized." });
 });

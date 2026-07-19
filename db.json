@@ -148,6 +148,145 @@
         "Webb DJ, et al. Sildenafil citrate and blood-pressure-lowering effects of nitric oxide donors and calcium-channel blockers. American Journal of Cardiology, 1999."
       ],
       "timestamp": "2026-07-19T16:59:35.201Z"
+    },
+    {
+      "id": "p_cgpzqrzb7",
+      "userId": "u1",
+      "drugA": "Sildenafil",
+      "drugB": "Nitroglycerin",
+      "severity": "Contraindicated",
+      "confidence": 99,
+      "mechanism": "Synergistic increase in cyclic guanosine monophosphate (cGMP) leading to profound vasodilation. Nitroglycerin is a nitric oxide donor that increases cGMP production, while sildenafil is a PDE5 inhibitor that prevents cGMP breakdown.",
+      "clinicalSignificance": "Co-administration can cause severe, life-threatening hypotension, syncope, myocardial infarction, or cardiovascular collapse. Nitrates must not be administered to patients who have taken sildenafil within the past 24 hours.",
+      "explanation": "Nitroglycerin stimulates guanylate cyclase, increasing the synthesis of cGMP. Sildenafil selectively inhibits phosphodiesterase type 5 (PDE5), the enzyme responsible for the degradation of cGMP in vascular smooth muscle. The combination of increased production and decreased degradation leads to a massive accumulation of intracellular cGMP, causing profound, uncontrolled systemic vasodilation and severe hypotension.",
+      "shapleyFeatures": [
+        {
+          "featureName": "CYP Metabolism Competition",
+          "impact": 0.05,
+          "description": "Minimal pharmacokinetic interaction; both drugs are metabolized by different primary pathways."
+        },
+        {
+          "featureName": "Pharmacodynamic Overlap",
+          "impact": 0.98,
+          "description": "Direct synergistic effect on the nitric oxide/cGMP pathway leading to profound vasodilation."
+        },
+        {
+          "featureName": "Active Site Blocking",
+          "impact": 0.1,
+          "description": "No direct active site competition; they act on different targets within the same physiological pathway."
+        },
+        {
+          "featureName": "Chemical Distance",
+          "impact": 0.15,
+          "description": "Distinct chemical structures but highly convergent physiological endpoints."
+        }
+      ],
+      "evidence": [
+        "Kloner RA, et al. Cardiovascular effects of sildenafil citrate and recommendations for its use in patients with coronary artery disease. American Journal of Cardiology, 1999.",
+        "Webb DJ, et al. Sildenafil citrate and nitrates in peer-reviewed literature. American Journal of Cardiology, 1999."
+      ],
+      "drugAGenericName": "Sildenafil",
+      "drugBGenericName": "Nitroglycerin",
+      "drugABrandName": "Viagra",
+      "drugBBrandName": "Nitrostat",
+      "drugADrugClass": "Phosphodiesterase 5 (PDE5) Inhibitor",
+      "drugBDrugClass": "Nitrate Vasodilator",
+      "interactionDetected": "Yes",
+      "predictionProbability": 99,
+      "riskLevel": "Severe",
+      "interactionType": "Pharmacodynamic (PD)",
+      "mechanismsList": [
+        "cGMP accumulation",
+        "Vasodilation",
+        "Nitric oxide pathway synergy"
+      ],
+      "clinicalEffects": [
+        "Severe hypotension",
+        "Myocardial infarction",
+        "Syncope",
+        "Cardiovascular collapse"
+      ],
+      "recommendation": "Contraindicated",
+      "monitoringAdvice": [
+        "Do not administer nitroglycerin within 24 hours of sildenafil use.",
+        "Monitor blood pressure and heart rate closely if accidental co-administration occurs.",
+        "Provide emergency cardiovascular support and aggressive fluid resuscitation if hypotension occurs."
+      ],
+      "evidenceLevel": "High",
+      "references": [
+        "Kloner RA, et al. Cardiovascular effects of sildenafil citrate and recommendations for its use in patients with coronary artery disease. American Journal of Cardiology, 1999.",
+        "Webb DJ, et al. Sildenafil citrate and nitrates in peer-reviewed literature. American Journal of Cardiology, 1999."
+      ],
+      "timestamp": "2026-07-19T18:08:22.513Z"
+    },
+    {
+      "id": "p_gvdubdjef",
+      "userId": "u1",
+      "drugA": "Warfarin",
+      "drugB": "Aspirin",
+      "severity": "Major",
+      "confidence": 95,
+      "mechanism": "Additive pharmacodynamic effect on hemostasis via concurrent inhibition of clotting factor synthesis (warfarin) and platelet aggregation (aspirin), plus potential pharmacokinetic displacement of warfarin from albumin.",
+      "clinicalSignificance": "Significantly increased risk of major bleeding, including gastrointestinal and intracranial hemorrhage. Patients should be monitored for signs of bleeding such as epistaxis, hematuria, or melena. Avoid concurrent use unless the clinical benefit outweighs the risk.",
+      "explanation": "Warfarin exerts its anticoagulant effect by inhibiting the VKORC1 enzyme, preventing the reduction of Vitamin K and thereby inhibiting the synthesis of clotting factors II, VII, IX, and X. Aspirin irreversibly acetylates the active site of cyclooxygenase-1 (COX-1), preventing the synthesis of thromboxane A2, a key mediator of platelet aggregation. The combination of these two distinct pathways of hemostasis results in a synergistic increase in bleeding risk. Furthermore, aspirin-induced gastric mucosal damage increases the risk of upper gastrointestinal bleeding.",
+      "shapleyFeatures": [
+        {
+          "featureName": "CYP Metabolism Competition",
+          "impact": 0.15,
+          "description": "Minor metabolic overlap via CYP2C9 at high aspirin doses."
+        },
+        {
+          "featureName": "Pharmacodynamic Overlap",
+          "impact": 0.95,
+          "description": "Synergistic inhibition of coagulation cascade and platelet activation."
+        },
+        {
+          "featureName": "Active Site Blocking",
+          "impact": 0.05,
+          "description": "No direct active site competition between the two drugs."
+        },
+        {
+          "featureName": "Chemical Distance",
+          "impact": 0.2,
+          "description": "Distinct chemical structures with different primary targets."
+        }
+      ],
+      "evidence": [
+        "Ansell J, et al. Pharmacology and management of the vitamin K antagonists: American College of Chest Physicians Evidence-Based Clinical Practice Guidelines. Chest. 2008.",
+        "Delaney JA, et al. The risk of major gastrointestinal bleeding with new-generation oral anticoagulants: a systematic review and meta-analysis. British Journal of Clinical Pharmacology. 2013."
+      ],
+      "drugAGenericName": "Warfarin",
+      "drugBGenericName": "Aspirin",
+      "drugABrandName": "Coumadin",
+      "drugBBrandName": "Bayer Aspirin",
+      "drugADrugClass": "Vitamin K Antagonist Anticoagulant",
+      "drugBDrugClass": "Antiplatelet / Nonsteroidal Anti-inflammatory Drug (NSAID)",
+      "interactionDetected": "Yes",
+      "predictionProbability": 98,
+      "riskLevel": "Severe",
+      "interactionType": "Both",
+      "mechanismsList": [
+        "Bleeding risk"
+      ],
+      "clinicalEffects": [
+        "Increased risk of major bleeding",
+        "Gastrointestinal hemorrhage",
+        "Intracranial hemorrhage",
+        "Bruising",
+        "Hematuria"
+      ],
+      "recommendation": "Avoid Combination",
+      "monitoringAdvice": [
+        "Monitor INR closely",
+        "Assess for signs of bleeding (black stools, blood in urine, unusual bruising)",
+        "Monitor hemoglobin and hematocrit levels"
+      ],
+      "evidenceLevel": "High",
+      "references": [
+        "Ansell J, et al. Chest. 2008;133(6 Suppl):160S-198S.",
+        "Serebruany VL, et al. American Journal of Cardiology. 2004;93(6):744-749."
+      ],
+      "timestamp": "2026-07-19T18:12:09.274Z"
     }
   ],
   "docking": [
@@ -16681,6 +16820,6490 @@
         ]
       },
       "timestamp": "2026-07-19T17:30:37.908Z"
+    },
+    {
+      "id": "d_vd7em4c2u",
+      "userId": "u1",
+      "proteinId": "6LU7",
+      "proteinName": "SARS-CoV-2 Main Protease (Mpro)",
+      "ligandId": "Paxlovid",
+      "ligandName": "Paxlovid (Docked Ligand)",
+      "bindingAffinity": -8.4,
+      "interactingResidues": [
+        {
+          "residue": "Glu166",
+          "interactionType": "Hydrogen Bond",
+          "distance": 2.8
+        },
+        {
+          "residue": "His41",
+          "interactionType": "Pi-Stacking",
+          "distance": 3.5
+        },
+        {
+          "residue": "Cys145",
+          "interactionType": "Hydrophobic",
+          "distance": 3.2
+        }
+      ],
+      "gridBox": {
+        "x": 10,
+        "y": 20,
+        "z": 30,
+        "sizeX": 15,
+        "sizeY": 15,
+        "sizeZ": 15
+      },
+      "log": "AutoDock Vina docking run details:\nCommand: vina --receptor receptor.pdbqt --ligand ligand.pdbqt --center_x 10 --center_y 20 --center_z 30 --size_x 15 --size_y 15 --size_z 15\nVina search space dimensions:\n  Center coordinates: X:10, Y:20, Z:30\n  Size (Angstroms): X:15, Y:15, Z:15\nInitializing Monte Carlo global optimization (exhaustiveness=8)...\nExploring 25 torsional search angles...\nBinding affinity mode 1: -8.4 kcal/mol (RMSD l.b. 0.0, RMSD u.b. 0.0)\nBinding affinity mode 2: -8.0 kcal/mol (RMSD l.b. 1.2, RMSD u.b. 2.4)\nBinding affinity mode 3: -7.7 kcal/mol (RMSD l.b. 1.9, RMSD u.b. 3.1)\nSuccessful docking completion. Interacting residues identified in active site cavity.",
+      "structures": {
+        "proteinAtoms": [
+          {
+            "id": 1,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 12.988987596898369,
+            "y": -1.003670801033877,
+            "z": -44.75183540051694
+          },
+          {
+            "id": 2,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 13.488987596898369,
+            "y": -0.5036708010338771,
+            "z": -44.25183540051694
+          },
+          {
+            "id": 3,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 13.988987596898369,
+            "y": -0.003670801033877069,
+            "z": -44.45183540051694
+          },
+          {
+            "id": 4,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 14.28898759689837,
+            "y": 0.6963291989661229,
+            "z": -44.75183540051694
+          },
+          {
+            "id": 5,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 13.28898759689837,
+            "y": -0.8036708010338771,
+            "z": -43.051835400516936
+          },
+          {
+            "id": 6,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 14.952356922898241,
+            "y": 3.4167671003236793,
+            "z": -42.13206722888736
+          },
+          {
+            "id": 7,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 15.452356922898241,
+            "y": 3.9167671003236793,
+            "z": -41.63206722888736
+          },
+          {
+            "id": 8,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 15.952356922898241,
+            "y": 4.416767100323679,
+            "z": -41.83206722888736
+          },
+          {
+            "id": 9,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 16.25235692289824,
+            "y": 5.116767100323679,
+            "z": -42.13206722888736
+          },
+          {
+            "id": 10,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 15.252356922898242,
+            "y": 3.6167671003236794,
+            "z": -40.432067228887355
+          },
+          {
+            "id": 11,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 12.508491412384677,
+            "y": 9.418110471154282,
+            "z": -40.12259500861192
+          },
+          {
+            "id": 12,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 13.008491412384677,
+            "y": 9.918110471154282,
+            "z": -39.62259500861192
+          },
+          {
+            "id": 13,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 13.508491412384677,
+            "y": 10.418110471154282,
+            "z": -39.82259500861192
+          },
+          {
+            "id": 14,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 13.808491412384678,
+            "y": 11.118110471154282,
+            "z": -40.12259500861192
+          },
+          {
+            "id": 15,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 12.808491412384678,
+            "y": 9.618110471154282,
+            "z": -38.422595008611914
+          },
+          {
+            "id": 16,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 9.921526195179643,
+            "y": 13.014694651136326,
+            "z": -38.003405596884846
+          },
+          {
+            "id": 17,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 10.421526195179643,
+            "y": 13.514694651136326,
+            "z": -37.503405596884846
+          },
+          {
+            "id": 18,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 10.921526195179643,
+            "y": 14.014694651136326,
+            "z": -37.70340559688485
+          },
+          {
+            "id": 19,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 11.221526195179644,
+            "y": 14.714694651136325,
+            "z": -38.003405596884846
+          },
+          {
+            "id": 20,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 10.221526195179644,
+            "y": 13.214694651136325,
+            "z": -36.30340559688484
+          },
+          {
+            "id": 21,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 4.085728853768147,
+            "y": 13.545691577476541,
+            "z": -36.15007167406493
+          },
+          {
+            "id": 22,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 4.585728853768147,
+            "y": 14.045691577476541,
+            "z": -35.65007167406493
+          },
+          {
+            "id": 23,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 5.085728853768147,
+            "y": 14.545691577476541,
+            "z": -35.850071674064935
+          },
+          {
+            "id": 24,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 5.385728853768147,
+            "y": 15.24569157747654,
+            "z": -36.15007167406493
+          },
+          {
+            "id": 25,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 4.385728853768147,
+            "y": 13.74569157747654,
+            "z": -34.45007167406493
+          },
+          {
+            "id": 26,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 0.10262449483161695,
+            "y": 11.932535316258964,
+            "z": -33.21593898469291
+          },
+          {
+            "id": 27,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 0.602624494831617,
+            "y": 12.432535316258964,
+            "z": -32.71593898469291
+          },
+          {
+            "id": 28,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 1.102624494831617,
+            "y": 12.932535316258964,
+            "z": -32.915938984692914
+          },
+          {
+            "id": 29,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 1.4026244948316169,
+            "y": 13.632535316258963,
+            "z": -33.21593898469291
+          },
+          {
+            "id": 30,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 0.40262449483161694,
+            "y": 12.132535316258963,
+            "z": -31.515938984692912
+          },
+          {
+            "id": 31,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -5.36970558249178,
+            "y": 13.943695817399096,
+            "z": -31.108268782262535
+          },
+          {
+            "id": 32,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -4.86970558249178,
+            "y": 14.443695817399096,
+            "z": -30.608268782262535
+          },
+          {
+            "id": 33,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -4.36970558249178,
+            "y": 14.943695817399096,
+            "z": -30.808268782262534
+          },
+          {
+            "id": 34,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -4.06970558249178,
+            "y": 15.643695817399095,
+            "z": -31.108268782262535
+          },
+          {
+            "id": 35,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -5.06970558249178,
+            "y": 14.143695817399095,
+            "z": -29.408268782262535
+          },
+          {
+            "id": 36,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -9.604411901401535,
+            "y": 12.38575874056758,
+            "z": -28.933943242765146
+          },
+          {
+            "id": 37,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -9.104411901401535,
+            "y": 12.88575874056758,
+            "z": -28.433943242765146
+          },
+          {
+            "id": 38,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -8.604411901401535,
+            "y": 13.38575874056758,
+            "z": -28.633943242765145
+          },
+          {
+            "id": 39,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -8.304411901401535,
+            "y": 14.085758740567579,
+            "z": -28.933943242765146
+          },
+          {
+            "id": 40,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -9.304411901401535,
+            "y": 12.585758740567579,
+            "z": -27.233943242765147
+          },
+          {
+            "id": 41,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -15.130089866392145,
+            "y": 9.858852488231626,
+            "z": -27.164296291646135
+          },
+          {
+            "id": 42,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -14.630089866392145,
+            "y": 10.358852488231626,
+            "z": -26.664296291646135
+          },
+          {
+            "id": 43,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -14.130089866392145,
+            "y": 10.858852488231626,
+            "z": -26.864296291646134
+          },
+          {
+            "id": 44,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -13.830089866392145,
+            "y": 11.558852488231626,
+            "z": -27.164296291646135
+          },
+          {
+            "id": 45,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -14.830089866392145,
+            "y": 10.058852488231626,
+            "z": -25.464296291646136
+          },
+          {
+            "id": 46,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -12.993230062375677,
+            "y": 3.3206050427459166,
+            "z": -24.994762511379307
+          },
+          {
+            "id": 47,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -12.493230062375677,
+            "y": 3.8206050427459166,
+            "z": -24.494762511379307
+          },
+          {
+            "id": 48,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -11.993230062375677,
+            "y": 4.320605042745917,
+            "z": -24.694762511379306
+          },
+          {
+            "id": 49,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -11.693230062375676,
+            "y": 5.020605042745917,
+            "z": -24.994762511379307
+          },
+          {
+            "id": 50,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -12.693230062375676,
+            "y": 3.520605042745917,
+            "z": -23.294762511379307
+          },
+          {
+            "id": 51,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -13.746250481034622,
+            "y": -0.47296188989275667,
+            "z": -22.203372560573143
+          },
+          {
+            "id": 52,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -13.246250481034622,
+            "y": 0.027038110107243357,
+            "z": -21.703372560573143
+          },
+          {
+            "id": 53,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -12.746250481034622,
+            "y": 0.5270381101072433,
+            "z": -21.903372560573143
+          },
+          {
+            "id": 54,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -12.446250481034621,
+            "y": 1.2270381101072434,
+            "z": -22.203372560573143
+          },
+          {
+            "id": 55,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -13.446250481034621,
+            "y": -0.2729618898927566,
+            "z": -20.503372560573144
+          },
+          {
+            "id": 56,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -14.94425122184471,
+            "y": -4.649663456534838,
+            "z": -20.64618814781061
+          },
+          {
+            "id": 57,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -14.44425122184471,
+            "y": -4.149663456534838,
+            "z": -20.14618814781061
+          },
+          {
+            "id": 58,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -13.94425122184471,
+            "y": -3.649663456534838,
+            "z": -20.346188147810608
+          },
+          {
+            "id": 59,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -13.644251221844709,
+            "y": -2.9496634565348376,
+            "z": -20.64618814781061
+          },
+          {
+            "id": 60,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -14.644251221844709,
+            "y": -4.449663456534838,
+            "z": -18.94618814781061
+          },
+          {
+            "id": 61,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -13.076105416367236,
+            "y": -10.505202211693023,
+            "z": -18.359034725448147
+          },
+          {
+            "id": 62,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -12.576105416367236,
+            "y": -10.005202211693023,
+            "z": -17.859034725448147
+          },
+          {
+            "id": 63,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -12.076105416367236,
+            "y": -9.505202211693023,
+            "z": -18.059034725448146
+          },
+          {
+            "id": 64,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -11.776105416367235,
+            "y": -8.805202211693024,
+            "z": -18.359034725448147
+          },
+          {
+            "id": 65,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -12.776105416367235,
+            "y": -10.305202211693024,
+            "z": -16.659034725448148
+          },
+          {
+            "id": 66,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -8.381195950046461,
+            "y": -10.875807147330244,
+            "z": -16.14741620995292
+          },
+          {
+            "id": 67,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -7.88119595004646,
+            "y": -10.375807147330244,
+            "z": -15.647416209952919
+          },
+          {
+            "id": 68,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -7.38119595004646,
+            "y": -9.875807147330244,
+            "z": -15.847416209952918
+          },
+          {
+            "id": 69,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -7.08119595004646,
+            "y": -9.175807147330245,
+            "z": -16.14741620995292
+          },
+          {
+            "id": 70,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -8.08119595004646,
+            "y": -10.675807147330245,
+            "z": -14.44741620995292
+          },
+          {
+            "id": 71,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -4.472824086086287,
+            "y": -12.98889107474891,
+            "z": -13.703507933795846
+          },
+          {
+            "id": 72,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -3.9728240860862867,
+            "y": -12.48889107474891,
+            "z": -13.203507933795846
+          },
+          {
+            "id": 73,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -3.4728240860862867,
+            "y": -11.98889107474891,
+            "z": -13.403507933795845
+          },
+          {
+            "id": 74,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -3.172824086086287,
+            "y": -11.28889107474891,
+            "z": -13.703507933795846
+          },
+          {
+            "id": 75,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -4.172824086086287,
+            "y": -12.78889107474891,
+            "z": -12.003507933795847
+          },
+          {
+            "id": 76,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": -0.4729618898927614,
+            "y": -16.46024981204573,
+            "z": -11.672219767914612
+          },
+          {
+            "id": 77,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": 0.02703811010723861,
+            "y": -15.960249812045731,
+            "z": -11.172219767914612
+          },
+          {
+            "id": 78,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": 0.5270381101072386,
+            "y": -15.460249812045731,
+            "z": -11.372219767914611
+          },
+          {
+            "id": 79,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": 0.8270381101072386,
+            "y": -14.760249812045732,
+            "z": -11.672219767914612
+          },
+          {
+            "id": 80,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": -0.1729618898927614,
+            "y": -16.260249812045732,
+            "z": -9.972219767914613
+          },
+          {
+            "id": 81,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 3.7302644677394774,
+            "y": -15.664325452627072,
+            "z": -8.884362717434488
+          },
+          {
+            "id": 82,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 4.230264467739477,
+            "y": -15.164325452627072,
+            "z": -8.384362717434488
+          },
+          {
+            "id": 83,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 4.730264467739477,
+            "y": -14.664325452627072,
+            "z": -8.584362717434487
+          },
+          {
+            "id": 84,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 5.030264467739477,
+            "y": -13.964325452627072,
+            "z": -8.884362717434488
+          },
+          {
+            "id": 85,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 4.030264467739477,
+            "y": -15.464325452627072,
+            "z": -7.184362717434488
+          },
+          {
+            "id": 86,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 7.696731109269857,
+            "y": -12.67731372058861,
+            "z": -7.332887740798106
+          },
+          {
+            "id": 87,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 8.196731109269857,
+            "y": -12.17731372058861,
+            "z": -6.832887740798106
+          },
+          {
+            "id": 88,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 8.696731109269857,
+            "y": -11.67731372058861,
+            "z": -7.032887740798106
+          },
+          {
+            "id": 89,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 8.996731109269858,
+            "y": -10.977313720588612,
+            "z": -7.332887740798106
+          },
+          {
+            "id": 90,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 7.996731109269857,
+            "y": -12.477313720588612,
+            "z": -5.632887740798106
+          },
+          {
+            "id": 91,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 10.712538374708,
+            "y": -8.230412523895582,
+            "z": -4.9054450296970575
+          },
+          {
+            "id": 92,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 11.212538374708,
+            "y": -7.730412523895582,
+            "z": -4.4054450296970575
+          },
+          {
+            "id": 93,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 11.712538374708,
+            "y": -7.230412523895582,
+            "z": -4.605445029697058
+          },
+          {
+            "id": 94,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 12.012538374708,
+            "y": -6.530412523895582,
+            "z": -4.9054450296970575
+          },
+          {
+            "id": 95,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 11.012538374708,
+            "y": -8.030412523895583,
+            "z": -3.2054450296970574
+          },
+          {
+            "id": 96,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 13.468967171536818,
+            "y": -5.92216854462816,
+            "z": -2.608598176773012
+          },
+          {
+            "id": 97,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 13.968967171536818,
+            "y": -5.42216854462816,
+            "z": -2.108598176773012
+          },
+          {
+            "id": 98,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 14.468967171536818,
+            "y": -4.92216854462816,
+            "z": -2.308598176773012
+          },
+          {
+            "id": 99,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 14.768967171536818,
+            "y": -4.222168544628159,
+            "z": -2.608598176773012
+          },
+          {
+            "id": 100,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 13.768967171536818,
+            "y": -5.722168544628159,
+            "z": -0.908598176773012
+          },
+          {
+            "id": 101,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 16.636987480399057,
+            "y": -0.844439535829228,
+            "z": -0.6197425121317792
+          },
+          {
+            "id": 102,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 17.136987480399057,
+            "y": -0.3444395358292281,
+            "z": -0.11974251213177922
+          },
+          {
+            "id": 103,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 17.636987480399057,
+            "y": 0.1555604641707719,
+            "z": -0.31974251213177923
+          },
+          {
+            "id": 104,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 17.936987480399058,
+            "y": 0.8555604641707719,
+            "z": -0.6197425121317792
+          },
+          {
+            "id": 105,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 16.936987480399058,
+            "y": -0.6444395358292281,
+            "z": 1.0802574878682207
+          },
+          {
+            "id": 106,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 14.471551053643402,
+            "y": 4.034927210626836,
+            "z": 1.7223608034517612
+          },
+          {
+            "id": 107,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 14.971551053643402,
+            "y": 4.534927210626836,
+            "z": 2.2223608034517612
+          },
+          {
+            "id": 108,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 15.471551053643402,
+            "y": 5.034927210626836,
+            "z": 2.022360803451761
+          },
+          {
+            "id": 109,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 15.771551053643403,
+            "y": 5.734927210626836,
+            "z": 1.7223608034517612
+          },
+          {
+            "id": 110,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 14.771551053643403,
+            "y": 4.234927210626836,
+            "z": 3.4223608034517614
+          },
+          {
+            "id": 111,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 12.41947214106411,
+            "y": 9.385849336039827,
+            "z": 4.153358042687978
+          },
+          {
+            "id": 112,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 12.91947214106411,
+            "y": 9.885849336039827,
+            "z": 4.653358042687978
+          },
+          {
+            "id": 113,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 13.41947214106411,
+            "y": 10.385849336039827,
+            "z": 4.453358042687978
+          },
+          {
+            "id": 114,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 13.719472141064111,
+            "y": 11.085849336039827,
+            "z": 4.153358042687978
+          },
+          {
+            "id": 115,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 12.719472141064111,
+            "y": 9.585849336039827,
+            "z": 5.8533580426879785
+          },
+          {
+            "id": 116,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 7.5956465593592455,
+            "y": 11.121585169803826,
+            "z": 6.073642661695522
+          },
+          {
+            "id": 117,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 8.095646559359245,
+            "y": 11.621585169803826,
+            "z": 6.573642661695522
+          },
+          {
+            "id": 118,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 8.595646559359245,
+            "y": 12.121585169803826,
+            "z": 6.373642661695522
+          },
+          {
+            "id": 119,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 8.895646559359246,
+            "y": 12.821585169803825,
+            "z": 6.073642661695522
+          },
+          {
+            "id": 120,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 7.895646559359245,
+            "y": 11.321585169803825,
+            "z": 7.773642661695522
+          },
+          {
+            "id": 121,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 3.6521790774741447,
+            "y": 13.862656950888518,
+            "z": 7.989340998084845
+          },
+          {
+            "id": 122,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 4.152179077474145,
+            "y": 14.362656950888518,
+            "z": 8.489340998084845
+          },
+          {
+            "id": 123,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 4.652179077474145,
+            "y": 14.862656950888518,
+            "z": 8.289340998084846
+          },
+          {
+            "id": 124,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 4.9521790774741445,
+            "y": 15.562656950888517,
+            "z": 7.989340998084845
+          },
+          {
+            "id": 125,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 3.9521790774741445,
+            "y": 14.062656950888517,
+            "z": 9.689340998084845
+          },
+          {
+            "id": 126,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -1.1053657370357501,
+            "y": 12.876501381946582,
+            "z": 10.843832906293756
+          },
+          {
+            "id": 127,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -0.6053657370357501,
+            "y": 13.376501381946582,
+            "z": 11.343832906293756
+          },
+          {
+            "id": 128,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -0.10536573703575014,
+            "y": 13.876501381946582,
+            "z": 11.143832906293756
+          },
+          {
+            "id": 129,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": 0.1946342629642499,
+            "y": 14.576501381946581,
+            "z": 10.843832906293756
+          },
+          {
+            "id": 130,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -0.8053657370357501,
+            "y": 13.076501381946581,
+            "z": 12.543832906293755
+          },
+          {
+            "id": 131,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -6.091734837150088,
+            "y": 15.975994390515375,
+            "z": 12.960624447167175
+          },
+          {
+            "id": 132,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -5.591734837150088,
+            "y": 16.475994390515375,
+            "z": 13.460624447167175
+          },
+          {
+            "id": 133,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -5.091734837150088,
+            "y": 16.975994390515375,
+            "z": 13.260624447167176
+          },
+          {
+            "id": 134,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -4.791734837150088,
+            "y": 17.675994390515374,
+            "z": 12.960624447167175
+          },
+          {
+            "id": 135,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -5.791734837150088,
+            "y": 16.175994390515374,
+            "z": 14.660624447167175
+          },
+          {
+            "id": 136,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -7.332983212573593,
+            "y": 9.259467872418117,
+            "z": 15.16330987941674
+          },
+          {
+            "id": 137,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -6.832983212573593,
+            "y": 9.759467872418117,
+            "z": 15.66330987941674
+          },
+          {
+            "id": 138,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -6.332983212573593,
+            "y": 10.259467872418117,
+            "z": 15.463309879416741
+          },
+          {
+            "id": 139,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -6.032983212573593,
+            "y": 10.959467872418116,
+            "z": 15.16330987941674
+          },
+          {
+            "id": 140,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -7.032983212573593,
+            "y": 9.459467872418116,
+            "z": 16.86330987941674
+          },
+          {
+            "id": 141,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -11.618728194048023,
+            "y": 7.617853171035442,
+            "z": 17.592786806002188
+          },
+          {
+            "id": 142,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -11.118728194048023,
+            "y": 8.117853171035442,
+            "z": 18.092786806002188
+          },
+          {
+            "id": 143,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -10.618728194048023,
+            "y": 8.617853171035442,
+            "z": 17.89278680600219
+          },
+          {
+            "id": 144,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -10.318728194048022,
+            "y": 9.317853171035441,
+            "z": 17.592786806002188
+          },
+          {
+            "id": 145,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -11.318728194048022,
+            "y": 7.817853171035442,
+            "z": 19.292786806002187
+          },
+          {
+            "id": 146,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -15.599427934345142,
+            "y": 5.664892313338169,
+            "z": 19.416423481537368
+          },
+          {
+            "id": 147,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -15.099427934345142,
+            "y": 6.164892313338169,
+            "z": 19.916423481537368
+          },
+          {
+            "id": 148,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -14.599427934345142,
+            "y": 6.664892313338169,
+            "z": 19.71642348153737
+          },
+          {
+            "id": 149,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -14.299427934345141,
+            "y": 7.364892313338169,
+            "z": 19.416423481537368
+          },
+          {
+            "id": 150,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -15.299427934345141,
+            "y": 5.864892313338169,
+            "z": 21.116423481537367
+          },
+          {
+            "id": 151,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -14.230859288994907,
+            "y": -1.0566552201751116,
+            "z": 21.136707315078638
+          },
+          {
+            "id": 152,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -13.730859288994907,
+            "y": -0.5566552201751116,
+            "z": 21.636707315078638
+          },
+          {
+            "id": 153,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -13.230859288994907,
+            "y": -0.0566552201751116,
+            "z": 21.43670731507864
+          },
+          {
+            "id": 154,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -12.930859288994906,
+            "y": 0.6433447798248884,
+            "z": 21.136707315078638
+          },
+          {
+            "id": 155,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -13.930859288994906,
+            "y": -0.8566552201751116,
+            "z": 22.836707315078637
+          },
+          {
+            "id": 156,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -12.572803572386649,
+            "y": -5.62240163318421,
+            "z": 23.500555699312102
+          },
+          {
+            "id": 157,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -12.072803572386649,
+            "y": -5.12240163318421,
+            "z": 24.000555699312102
+          },
+          {
+            "id": 158,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -11.572803572386649,
+            "y": -4.62240163318421,
+            "z": 23.800555699312103
+          },
+          {
+            "id": 159,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -11.272803572386648,
+            "y": -3.9224016331842098,
+            "z": 23.500555699312102
+          },
+          {
+            "id": 160,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -12.272803572386648,
+            "y": -5.42240163318421,
+            "z": 25.2005556993121
+          },
+          {
+            "id": 161,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -10.504203547242966,
+            "y": -8.99375366374126,
+            "z": 25.614083357164784
+          },
+          {
+            "id": 162,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -10.004203547242966,
+            "y": -8.49375366374126,
+            "z": 26.114083357164784
+          },
+          {
+            "id": 163,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -9.504203547242966,
+            "y": -7.993753663741259,
+            "z": 25.914083357164785
+          },
+          {
+            "id": 164,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -9.204203547242965,
+            "y": -7.293753663741259,
+            "z": 25.614083357164784
+          },
+          {
+            "id": 165,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -10.204203547242965,
+            "y": -8.79375366374126,
+            "z": 27.314083357164783
+          },
+          {
+            "id": 166,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -9.235967095986412,
+            "y": -12.028924205463863,
+            "z": 27.62702786005284
+          },
+          {
+            "id": 167,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -8.735967095986412,
+            "y": -11.528924205463863,
+            "z": 28.12702786005284
+          },
+          {
+            "id": 168,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -8.235967095986412,
+            "y": -11.028924205463863,
+            "z": 27.927027860052842
+          },
+          {
+            "id": 169,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -7.935967095986412,
+            "y": -10.328924205463863,
+            "z": 27.62702786005284
+          },
+          {
+            "id": 170,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -8.935967095986411,
+            "y": -11.828924205463863,
+            "z": 29.32702786005284
+          },
+          {
+            "id": 171,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -5.054516088385399,
+            "y": -13.660247767775092,
+            "z": 29.984068658304572
+          },
+          {
+            "id": 172,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -4.554516088385399,
+            "y": -13.160247767775092,
+            "z": 30.484068658304572
+          },
+          {
+            "id": 173,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -4.054516088385399,
+            "y": -12.660247767775092,
+            "z": 30.284068658304573
+          },
+          {
+            "id": 174,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -3.754516088385399,
+            "y": -11.960247767775092,
+            "z": 29.984068658304572
+          },
+          {
+            "id": 175,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -4.754516088385399,
+            "y": -13.460247767775092,
+            "z": 31.68406865830457
+          },
+          {
+            "id": 176,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -1.497353552091233,
+            "y": -15.852465808089619,
+            "z": 32.2035931279122
+          },
+          {
+            "id": 177,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -0.9973535520912331,
+            "y": -15.352465808089619,
+            "z": 32.7035931279122
+          },
+          {
+            "id": 178,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -0.4973535520912331,
+            "y": -14.852465808089619,
+            "z": 32.5035931279122
+          },
+          {
+            "id": 179,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -0.19735355209123306,
+            "y": -14.15246580808962,
+            "z": 32.2035931279122
+          },
+          {
+            "id": 180,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -1.197353552091233,
+            "y": -15.65246580808962,
+            "z": 33.9035931279122
+          },
+          {
+            "id": 181,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 3.6308130810505848,
+            "y": -12.720231812380241,
+            "z": 34.780968745900466
+          },
+          {
+            "id": 182,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 4.130813081050585,
+            "y": -12.220231812380241,
+            "z": 35.280968745900466
+          },
+          {
+            "id": 183,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 4.630813081050585,
+            "y": -11.720231812380241,
+            "z": 35.08096874590046
+          },
+          {
+            "id": 184,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 4.930813081050585,
+            "y": -11.020231812380242,
+            "z": 34.780968745900466
+          },
+          {
+            "id": 185,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 3.9308130810505846,
+            "y": -12.520231812380242,
+            "z": 36.48096874590047
+          },
+          {
+            "id": 186,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 8.020433849666826,
+            "y": -10.861453962930483,
+            "z": 37.079301910603505
+          },
+          {
+            "id": 187,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 8.520433849666826,
+            "y": -10.361453962930483,
+            "z": 37.579301910603505
+          },
+          {
+            "id": 188,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 9.020433849666826,
+            "y": -9.861453962930483,
+            "z": 37.3793019106035
+          },
+          {
+            "id": 189,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 9.320433849666827,
+            "y": -9.161453962930484,
+            "z": 37.079301910603505
+          },
+          {
+            "id": 190,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 8.320433849666827,
+            "y": -10.661453962930484,
+            "z": 38.77930191060351
+          },
+          {
+            "id": 191,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 12.809601466875195,
+            "y": -10.866207644523758,
+            "z": 38.78518342758944
+          },
+          {
+            "id": 192,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 13.309601466875195,
+            "y": -10.366207644523758,
+            "z": 39.28518342758944
+          },
+          {
+            "id": 193,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 13.809601466875195,
+            "y": -9.866207644523758,
+            "z": 39.085183427589435
+          },
+          {
+            "id": 194,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 14.109601466875196,
+            "y": -9.166207644523759,
+            "z": 38.78518342758944
+          },
+          {
+            "id": 195,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 13.109601466875196,
+            "y": -10.666207644523759,
+            "z": 40.48518342758944
+          },
+          {
+            "id": 196,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 15.594567165826525,
+            "y": -6.427249714315639,
+            "z": 41.32906203228304
+          },
+          {
+            "id": 197,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 16.094567165826525,
+            "y": -5.927249714315639,
+            "z": 41.82906203228304
+          },
+          {
+            "id": 198,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 16.594567165826525,
+            "y": -5.427249714315639,
+            "z": 41.62906203228304
+          },
+          {
+            "id": 199,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 16.894567165826526,
+            "y": -4.727249714315639,
+            "z": 41.32906203228304
+          },
+          {
+            "id": 200,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 15.894567165826526,
+            "y": -6.227249714315639,
+            "z": 43.02906203228304
+          }
+        ],
+        "ligandAtoms": [
+          {
+            "id": 201,
+            "name": "C1",
+            "element": "C",
+            "x": -3.0220248062032624,
+            "y": -3.0220248062032624,
+            "z": -3.0220248062032624
+          },
+          {
+            "id": 202,
+            "name": "C2",
+            "element": "C",
+            "x": 1.545999212001334,
+            "y": 2.78026808339564,
+            "z": -2.901520521623752
+          },
+          {
+            "id": 203,
+            "name": "N3",
+            "element": "N",
+            "x": -2.6668231779945017,
+            "y": 2.5638447910805553,
+            "z": 5.505076179764728
+          },
+          {
+            "id": 204,
+            "name": "O4",
+            "element": "O",
+            "x": -5.903222253378772,
+            "y": -1.4011647996019292,
+            "z": -5.693493472208502
+          },
+          {
+            "id": 205,
+            "name": "C5",
+            "element": "C",
+            "x": 1.397946156859689,
+            "y": 1.9926810868182656,
+            "z": -1.3586337875112804
+          },
+          {
+            "id": 206,
+            "name": "C6",
+            "element": "C",
+            "x": -1.4011647996019292,
+            "y": -2.3021194973443926,
+            "z": -5.174753981817048
+          },
+          {
+            "id": 207,
+            "name": "O7",
+            "element": "O",
+            "x": -2.572588347371493,
+            "y": 4.562067042294075,
+            "z": 2.8135865133281186
+          },
+          {
+            "id": 208,
+            "name": "C8",
+            "element": "C",
+            "x": -5.693493472208502,
+            "y": -5.174753981817048,
+            "z": 1.1685771279080654
+          },
+          {
+            "id": 209,
+            "name": "F9",
+            "element": "F",
+            "x": 0.31442602697777033,
+            "y": -0.042095205550140236,
+            "z": 4.442322083015824
+          },
+          {
+            "id": 210,
+            "name": "S10",
+            "element": "S",
+            "x": -4.75286115497147,
+            "y": -0.49544222157419426,
+            "z": -2.7474690222297795
+          },
+          {
+            "id": 211,
+            "name": "C11",
+            "element": "C",
+            "x": 4.562067042294075,
+            "y": -5.984121312547359,
+            "z": 3.64898870500474
+          },
+          {
+            "id": 212,
+            "name": "N12",
+            "element": "N",
+            "x": 1.9094861520163704,
+            "y": -0.272117410251667,
+            "z": -2.6136260041384958
+          },
+          {
+            "id": 213,
+            "name": "C13",
+            "element": "C",
+            "x": -0.15843519924965221,
+            "y": 0.2683296414211327,
+            "z": 1.5887935141145135
+          },
+          {
+            "id": 214,
+            "name": "C14",
+            "element": "C",
+            "x": -3.5532827731221914,
+            "y": -1.2649909616848163,
+            "z": 1.0392025431829097
+          },
+          {
+            "id": 215,
+            "name": "N15",
+            "element": "N",
+            "x": 2.8135865133281186,
+            "y": 3.64898870500474,
+            "z": 1.7456556951292441
+          },
+          {
+            "id": 216,
+            "name": "O16",
+            "element": "O",
+            "x": -0.49544222157419426,
+            "y": 1.6232035428765812,
+            "z": 1.9609988722259004
+          },
+          {
+            "id": 217,
+            "name": "C17",
+            "element": "C",
+            "x": -5.765830342636036,
+            "y": 5.913441672026238,
+            "z": 3.673761421116069
+          }
+        ],
+        "bonds": [
+          {
+            "from": 1,
+            "to": 2,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 9,
+            "to": 10,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 11,
+            "to": 12,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 12,
+            "to": 13,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 13,
+            "to": 14,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 14,
+            "to": 15,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 16,
+            "to": 17,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 17,
+            "to": 18,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 18,
+            "to": 19,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 19,
+            "to": 20,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 21,
+            "to": 22,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 22,
+            "to": 23,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 23,
+            "to": 24,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 24,
+            "to": 25,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 26,
+            "to": 27,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 27,
+            "to": 28,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 28,
+            "to": 29,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 29,
+            "to": 30,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 31,
+            "to": 32,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 32,
+            "to": 33,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 33,
+            "to": 34,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 34,
+            "to": 35,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 36,
+            "to": 37,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 37,
+            "to": 38,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 38,
+            "to": 39,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 39,
+            "to": 40,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 41,
+            "to": 42,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 42,
+            "to": 43,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 43,
+            "to": 44,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 44,
+            "to": 45,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 46,
+            "to": 47,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 47,
+            "to": 48,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 48,
+            "to": 49,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 49,
+            "to": 50,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 51,
+            "to": 52,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 52,
+            "to": 53,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 53,
+            "to": 54,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 54,
+            "to": 55,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 56,
+            "to": 57,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 57,
+            "to": 58,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 58,
+            "to": 59,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 59,
+            "to": 60,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 61,
+            "to": 62,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 62,
+            "to": 63,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 63,
+            "to": 64,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 64,
+            "to": 65,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 66,
+            "to": 67,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 67,
+            "to": 68,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 68,
+            "to": 69,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 69,
+            "to": 70,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 71,
+            "to": 72,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 72,
+            "to": 73,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 73,
+            "to": 74,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 74,
+            "to": 75,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 76,
+            "to": 77,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 77,
+            "to": 78,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 78,
+            "to": 79,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 79,
+            "to": 80,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 81,
+            "to": 82,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 82,
+            "to": 83,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 83,
+            "to": 84,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 84,
+            "to": 85,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 86,
+            "to": 87,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 87,
+            "to": 88,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 88,
+            "to": 89,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 89,
+            "to": 90,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 91,
+            "to": 92,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 92,
+            "to": 93,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 93,
+            "to": 94,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 94,
+            "to": 95,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 96,
+            "to": 97,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 97,
+            "to": 98,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 98,
+            "to": 99,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 99,
+            "to": 100,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 101,
+            "to": 102,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 102,
+            "to": 103,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 103,
+            "to": 104,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 104,
+            "to": 105,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 106,
+            "to": 107,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 107,
+            "to": 108,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 108,
+            "to": 109,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 109,
+            "to": 110,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 111,
+            "to": 112,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 112,
+            "to": 113,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 113,
+            "to": 114,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 114,
+            "to": 115,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 116,
+            "to": 117,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 117,
+            "to": 118,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 118,
+            "to": 119,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 119,
+            "to": 120,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 121,
+            "to": 122,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 122,
+            "to": 123,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 123,
+            "to": 124,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 124,
+            "to": 125,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 126,
+            "to": 127,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 127,
+            "to": 128,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 128,
+            "to": 129,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 129,
+            "to": 130,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 131,
+            "to": 132,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 132,
+            "to": 133,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 133,
+            "to": 134,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 134,
+            "to": 135,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 136,
+            "to": 137,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 137,
+            "to": 138,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 138,
+            "to": 139,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 139,
+            "to": 140,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 141,
+            "to": 142,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 142,
+            "to": 143,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 143,
+            "to": 144,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 144,
+            "to": 145,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 146,
+            "to": 147,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 147,
+            "to": 148,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 148,
+            "to": 149,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 149,
+            "to": 150,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 151,
+            "to": 152,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 152,
+            "to": 153,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 153,
+            "to": 154,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 154,
+            "to": 155,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 156,
+            "to": 157,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 157,
+            "to": 158,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 158,
+            "to": 159,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 159,
+            "to": 160,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 161,
+            "to": 162,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 162,
+            "to": 163,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 163,
+            "to": 164,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 164,
+            "to": 165,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 166,
+            "to": 167,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 167,
+            "to": 168,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 168,
+            "to": 169,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 169,
+            "to": 170,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 171,
+            "to": 172,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 172,
+            "to": 173,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 173,
+            "to": 174,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 174,
+            "to": 175,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 176,
+            "to": 177,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 177,
+            "to": 178,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 178,
+            "to": 179,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 179,
+            "to": 180,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 181,
+            "to": 182,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 182,
+            "to": 183,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 183,
+            "to": 184,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 184,
+            "to": 185,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 186,
+            "to": 187,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 187,
+            "to": 188,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 188,
+            "to": 189,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 189,
+            "to": 190,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 191,
+            "to": 192,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 192,
+            "to": 193,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 193,
+            "to": 194,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 194,
+            "to": 195,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 196,
+            "to": 197,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 197,
+            "to": 198,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 198,
+            "to": 199,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 199,
+            "to": 200,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 201,
+            "to": 202,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 202,
+            "to": 203,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 203,
+            "to": 204,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 204,
+            "to": 205,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 205,
+            "to": 206,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 206,
+            "to": 207,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 207,
+            "to": 208,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 208,
+            "to": 209,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 209,
+            "to": 210,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 210,
+            "to": 211,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 211,
+            "to": 212,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 212,
+            "to": 213,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 213,
+            "to": 214,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 214,
+            "to": 215,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 215,
+            "to": 216,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 216,
+            "to": 217,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 201,
+            "to": 206,
+            "type": 1,
+            "isProtein": false
+          }
+        ]
+      },
+      "timestamp": "2026-07-19T18:08:30.340Z"
+    },
+    {
+      "id": "d_0p7w7cla5",
+      "userId": "u1",
+      "proteinId": "6LU7",
+      "proteinName": "SARS-CoV-2 Main Protease (Mpro)",
+      "ligandId": "Paxlovid",
+      "ligandName": "Paxlovid (Docked Ligand)",
+      "bindingAffinity": -8.4,
+      "interactingResidues": [
+        {
+          "residue": "Glu166",
+          "interactionType": "Hydrogen Bond",
+          "distance": 2.8
+        },
+        {
+          "residue": "His41",
+          "interactionType": "Pi-Stacking",
+          "distance": 3.5
+        },
+        {
+          "residue": "Cys145",
+          "interactionType": "Hydrophobic",
+          "distance": 3.2
+        }
+      ],
+      "gridBox": {
+        "x": -10.5,
+        "y": 12.3,
+        "z": 68.1,
+        "sizeX": 20,
+        "sizeY": 20,
+        "sizeZ": 20
+      },
+      "log": "AutoDock Vina docking run details:\nCommand: vina --receptor receptor.pdbqt --ligand ligand.pdbqt --center_x -10.5 --center_y 12.3 --center_z 68.1 --size_x 20 --size_y 20 --size_z 20\nVina search space dimensions:\n  Center coordinates: X:-10.5, Y:12.3, Z:68.1\n  Size (Angstroms): X:20, Y:20, Z:20\nInitializing Monte Carlo global optimization (exhaustiveness=8)...\nExploring 25 torsional search angles...\nBinding affinity mode 1: -8.4 kcal/mol (RMSD l.b. 0.0, RMSD u.b. 0.0)\nBinding affinity mode 2: -8.0 kcal/mol (RMSD l.b. 1.2, RMSD u.b. 2.4)\nBinding affinity mode 3: -7.7 kcal/mol (RMSD l.b. 1.9, RMSD u.b. 3.1)\nSuccessful docking completion. Interacting residues identified in active site cavity.",
+      "structures": {
+        "proteinAtoms": [
+          {
+            "id": 1,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 12.988987596898369,
+            "y": -1.003670801033877,
+            "z": -44.75183540051694
+          },
+          {
+            "id": 2,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 13.488987596898369,
+            "y": -0.5036708010338771,
+            "z": -44.25183540051694
+          },
+          {
+            "id": 3,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 13.988987596898369,
+            "y": -0.003670801033877069,
+            "z": -44.45183540051694
+          },
+          {
+            "id": 4,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 14.28898759689837,
+            "y": 0.6963291989661229,
+            "z": -44.75183540051694
+          },
+          {
+            "id": 5,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 0,
+            "residueName": "CYS",
+            "x": 13.28898759689837,
+            "y": -0.8036708010338771,
+            "z": -43.051835400516936
+          },
+          {
+            "id": 6,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 14.952356922898241,
+            "y": 3.4167671003236793,
+            "z": -42.13206722888736
+          },
+          {
+            "id": 7,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 15.452356922898241,
+            "y": 3.9167671003236793,
+            "z": -41.63206722888736
+          },
+          {
+            "id": 8,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 15.952356922898241,
+            "y": 4.416767100323679,
+            "z": -41.83206722888736
+          },
+          {
+            "id": 9,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 16.25235692289824,
+            "y": 5.116767100323679,
+            "z": -42.13206722888736
+          },
+          {
+            "id": 10,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 1,
+            "residueName": "ASP",
+            "x": 15.252356922898242,
+            "y": 3.6167671003236794,
+            "z": -40.432067228887355
+          },
+          {
+            "id": 11,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 12.508491412384677,
+            "y": 9.418110471154282,
+            "z": -40.12259500861192
+          },
+          {
+            "id": 12,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 13.008491412384677,
+            "y": 9.918110471154282,
+            "z": -39.62259500861192
+          },
+          {
+            "id": 13,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 13.508491412384677,
+            "y": 10.418110471154282,
+            "z": -39.82259500861192
+          },
+          {
+            "id": 14,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 13.808491412384678,
+            "y": 11.118110471154282,
+            "z": -40.12259500861192
+          },
+          {
+            "id": 15,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 2,
+            "residueName": "HIS",
+            "x": 12.808491412384678,
+            "y": 9.618110471154282,
+            "z": -38.422595008611914
+          },
+          {
+            "id": 16,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 9.921526195179643,
+            "y": 13.014694651136326,
+            "z": -38.003405596884846
+          },
+          {
+            "id": 17,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 10.421526195179643,
+            "y": 13.514694651136326,
+            "z": -37.503405596884846
+          },
+          {
+            "id": 18,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 10.921526195179643,
+            "y": 14.014694651136326,
+            "z": -37.70340559688485
+          },
+          {
+            "id": 19,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 11.221526195179644,
+            "y": 14.714694651136325,
+            "z": -38.003405596884846
+          },
+          {
+            "id": 20,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 3,
+            "residueName": "GLY",
+            "x": 10.221526195179644,
+            "y": 13.214694651136325,
+            "z": -36.30340559688484
+          },
+          {
+            "id": 21,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 4.085728853768147,
+            "y": 13.545691577476541,
+            "z": -36.15007167406493
+          },
+          {
+            "id": 22,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 4.585728853768147,
+            "y": 14.045691577476541,
+            "z": -35.65007167406493
+          },
+          {
+            "id": 23,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 5.085728853768147,
+            "y": 14.545691577476541,
+            "z": -35.850071674064935
+          },
+          {
+            "id": 24,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 5.385728853768147,
+            "y": 15.24569157747654,
+            "z": -36.15007167406493
+          },
+          {
+            "id": 25,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 4,
+            "residueName": "VAL",
+            "x": 4.385728853768147,
+            "y": 13.74569157747654,
+            "z": -34.45007167406493
+          },
+          {
+            "id": 26,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 0.10262449483161695,
+            "y": 11.932535316258964,
+            "z": -33.21593898469291
+          },
+          {
+            "id": 27,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 0.602624494831617,
+            "y": 12.432535316258964,
+            "z": -32.71593898469291
+          },
+          {
+            "id": 28,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 1.102624494831617,
+            "y": 12.932535316258964,
+            "z": -32.915938984692914
+          },
+          {
+            "id": 29,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 1.4026244948316169,
+            "y": 13.632535316258963,
+            "z": -33.21593898469291
+          },
+          {
+            "id": 30,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 5,
+            "residueName": "GLY",
+            "x": 0.40262449483161694,
+            "y": 12.132535316258963,
+            "z": -31.515938984692912
+          },
+          {
+            "id": 31,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -5.36970558249178,
+            "y": 13.943695817399096,
+            "z": -31.108268782262535
+          },
+          {
+            "id": 32,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -4.86970558249178,
+            "y": 14.443695817399096,
+            "z": -30.608268782262535
+          },
+          {
+            "id": 33,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -4.36970558249178,
+            "y": 14.943695817399096,
+            "z": -30.808268782262534
+          },
+          {
+            "id": 34,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -4.06970558249178,
+            "y": 15.643695817399095,
+            "z": -31.108268782262535
+          },
+          {
+            "id": 35,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 6,
+            "residueName": "CYS",
+            "x": -5.06970558249178,
+            "y": 14.143695817399095,
+            "z": -29.408268782262535
+          },
+          {
+            "id": 36,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -9.604411901401535,
+            "y": 12.38575874056758,
+            "z": -28.933943242765146
+          },
+          {
+            "id": 37,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -9.104411901401535,
+            "y": 12.88575874056758,
+            "z": -28.433943242765146
+          },
+          {
+            "id": 38,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -8.604411901401535,
+            "y": 13.38575874056758,
+            "z": -28.633943242765145
+          },
+          {
+            "id": 39,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -8.304411901401535,
+            "y": 14.085758740567579,
+            "z": -28.933943242765146
+          },
+          {
+            "id": 40,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 7,
+            "residueName": "ASP",
+            "x": -9.304411901401535,
+            "y": 12.585758740567579,
+            "z": -27.233943242765147
+          },
+          {
+            "id": 41,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -15.130089866392145,
+            "y": 9.858852488231626,
+            "z": -27.164296291646135
+          },
+          {
+            "id": 42,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -14.630089866392145,
+            "y": 10.358852488231626,
+            "z": -26.664296291646135
+          },
+          {
+            "id": 43,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -14.130089866392145,
+            "y": 10.858852488231626,
+            "z": -26.864296291646134
+          },
+          {
+            "id": 44,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -13.830089866392145,
+            "y": 11.558852488231626,
+            "z": -27.164296291646135
+          },
+          {
+            "id": 45,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 8,
+            "residueName": "CYS",
+            "x": -14.830089866392145,
+            "y": 10.058852488231626,
+            "z": -25.464296291646136
+          },
+          {
+            "id": 46,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -12.993230062375677,
+            "y": 3.3206050427459166,
+            "z": -24.994762511379307
+          },
+          {
+            "id": 47,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -12.493230062375677,
+            "y": 3.8206050427459166,
+            "z": -24.494762511379307
+          },
+          {
+            "id": 48,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -11.993230062375677,
+            "y": 4.320605042745917,
+            "z": -24.694762511379306
+          },
+          {
+            "id": 49,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -11.693230062375676,
+            "y": 5.020605042745917,
+            "z": -24.994762511379307
+          },
+          {
+            "id": 50,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 9,
+            "residueName": "TYR",
+            "x": -12.693230062375676,
+            "y": 3.520605042745917,
+            "z": -23.294762511379307
+          },
+          {
+            "id": 51,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -13.746250481034622,
+            "y": -0.47296188989275667,
+            "z": -22.203372560573143
+          },
+          {
+            "id": 52,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -13.246250481034622,
+            "y": 0.027038110107243357,
+            "z": -21.703372560573143
+          },
+          {
+            "id": 53,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -12.746250481034622,
+            "y": 0.5270381101072433,
+            "z": -21.903372560573143
+          },
+          {
+            "id": 54,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -12.446250481034621,
+            "y": 1.2270381101072434,
+            "z": -22.203372560573143
+          },
+          {
+            "id": 55,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 10,
+            "residueName": "HIS",
+            "x": -13.446250481034621,
+            "y": -0.2729618898927566,
+            "z": -20.503372560573144
+          },
+          {
+            "id": 56,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -14.94425122184471,
+            "y": -4.649663456534838,
+            "z": -20.64618814781061
+          },
+          {
+            "id": 57,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -14.44425122184471,
+            "y": -4.149663456534838,
+            "z": -20.14618814781061
+          },
+          {
+            "id": 58,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -13.94425122184471,
+            "y": -3.649663456534838,
+            "z": -20.346188147810608
+          },
+          {
+            "id": 59,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -13.644251221844709,
+            "y": -2.9496634565348376,
+            "z": -20.64618814781061
+          },
+          {
+            "id": 60,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 11,
+            "residueName": "LEU",
+            "x": -14.644251221844709,
+            "y": -4.449663456534838,
+            "z": -18.94618814781061
+          },
+          {
+            "id": 61,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -13.076105416367236,
+            "y": -10.505202211693023,
+            "z": -18.359034725448147
+          },
+          {
+            "id": 62,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -12.576105416367236,
+            "y": -10.005202211693023,
+            "z": -17.859034725448147
+          },
+          {
+            "id": 63,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -12.076105416367236,
+            "y": -9.505202211693023,
+            "z": -18.059034725448146
+          },
+          {
+            "id": 64,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -11.776105416367235,
+            "y": -8.805202211693024,
+            "z": -18.359034725448147
+          },
+          {
+            "id": 65,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 12,
+            "residueName": "LEU",
+            "x": -12.776105416367235,
+            "y": -10.305202211693024,
+            "z": -16.659034725448148
+          },
+          {
+            "id": 66,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -8.381195950046461,
+            "y": -10.875807147330244,
+            "z": -16.14741620995292
+          },
+          {
+            "id": 67,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -7.88119595004646,
+            "y": -10.375807147330244,
+            "z": -15.647416209952919
+          },
+          {
+            "id": 68,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -7.38119595004646,
+            "y": -9.875807147330244,
+            "z": -15.847416209952918
+          },
+          {
+            "id": 69,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -7.08119595004646,
+            "y": -9.175807147330245,
+            "z": -16.14741620995292
+          },
+          {
+            "id": 70,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 13,
+            "residueName": "ASP",
+            "x": -8.08119595004646,
+            "y": -10.675807147330245,
+            "z": -14.44741620995292
+          },
+          {
+            "id": 71,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -4.472824086086287,
+            "y": -12.98889107474891,
+            "z": -13.703507933795846
+          },
+          {
+            "id": 72,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -3.9728240860862867,
+            "y": -12.48889107474891,
+            "z": -13.203507933795846
+          },
+          {
+            "id": 73,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -3.4728240860862867,
+            "y": -11.98889107474891,
+            "z": -13.403507933795845
+          },
+          {
+            "id": 74,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -3.172824086086287,
+            "y": -11.28889107474891,
+            "z": -13.703507933795846
+          },
+          {
+            "id": 75,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 14,
+            "residueName": "GLY",
+            "x": -4.172824086086287,
+            "y": -12.78889107474891,
+            "z": -12.003507933795847
+          },
+          {
+            "id": 76,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": -0.4729618898927614,
+            "y": -16.46024981204573,
+            "z": -11.672219767914612
+          },
+          {
+            "id": 77,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": 0.02703811010723861,
+            "y": -15.960249812045731,
+            "z": -11.172219767914612
+          },
+          {
+            "id": 78,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": 0.5270381101072386,
+            "y": -15.460249812045731,
+            "z": -11.372219767914611
+          },
+          {
+            "id": 79,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": 0.8270381101072386,
+            "y": -14.760249812045732,
+            "z": -11.672219767914612
+          },
+          {
+            "id": 80,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 15,
+            "residueName": "CYS",
+            "x": -0.1729618898927614,
+            "y": -16.260249812045732,
+            "z": -9.972219767914613
+          },
+          {
+            "id": 81,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 3.7302644677394774,
+            "y": -15.664325452627072,
+            "z": -8.884362717434488
+          },
+          {
+            "id": 82,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 4.230264467739477,
+            "y": -15.164325452627072,
+            "z": -8.384362717434488
+          },
+          {
+            "id": 83,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 4.730264467739477,
+            "y": -14.664325452627072,
+            "z": -8.584362717434487
+          },
+          {
+            "id": 84,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 5.030264467739477,
+            "y": -13.964325452627072,
+            "z": -8.884362717434488
+          },
+          {
+            "id": 85,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 16,
+            "residueName": "GLU",
+            "x": 4.030264467739477,
+            "y": -15.464325452627072,
+            "z": -7.184362717434488
+          },
+          {
+            "id": 86,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 7.696731109269857,
+            "y": -12.67731372058861,
+            "z": -7.332887740798106
+          },
+          {
+            "id": 87,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 8.196731109269857,
+            "y": -12.17731372058861,
+            "z": -6.832887740798106
+          },
+          {
+            "id": 88,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 8.696731109269857,
+            "y": -11.67731372058861,
+            "z": -7.032887740798106
+          },
+          {
+            "id": 89,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 8.996731109269858,
+            "y": -10.977313720588612,
+            "z": -7.332887740798106
+          },
+          {
+            "id": 90,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 17,
+            "residueName": "CYS",
+            "x": 7.996731109269857,
+            "y": -12.477313720588612,
+            "z": -5.632887740798106
+          },
+          {
+            "id": 91,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 10.712538374708,
+            "y": -8.230412523895582,
+            "z": -4.9054450296970575
+          },
+          {
+            "id": 92,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 11.212538374708,
+            "y": -7.730412523895582,
+            "z": -4.4054450296970575
+          },
+          {
+            "id": 93,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 11.712538374708,
+            "y": -7.230412523895582,
+            "z": -4.605445029697058
+          },
+          {
+            "id": 94,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 12.012538374708,
+            "y": -6.530412523895582,
+            "z": -4.9054450296970575
+          },
+          {
+            "id": 95,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 18,
+            "residueName": "PHE",
+            "x": 11.012538374708,
+            "y": -8.030412523895583,
+            "z": -3.2054450296970574
+          },
+          {
+            "id": 96,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 13.468967171536818,
+            "y": -5.92216854462816,
+            "z": -2.608598176773012
+          },
+          {
+            "id": 97,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 13.968967171536818,
+            "y": -5.42216854462816,
+            "z": -2.108598176773012
+          },
+          {
+            "id": 98,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 14.468967171536818,
+            "y": -4.92216854462816,
+            "z": -2.308598176773012
+          },
+          {
+            "id": 99,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 14.768967171536818,
+            "y": -4.222168544628159,
+            "z": -2.608598176773012
+          },
+          {
+            "id": 100,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 19,
+            "residueName": "ALA",
+            "x": 13.768967171536818,
+            "y": -5.722168544628159,
+            "z": -0.908598176773012
+          },
+          {
+            "id": 101,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 16.636987480399057,
+            "y": -0.844439535829228,
+            "z": -0.6197425121317792
+          },
+          {
+            "id": 102,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 17.136987480399057,
+            "y": -0.3444395358292281,
+            "z": -0.11974251213177922
+          },
+          {
+            "id": 103,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 17.636987480399057,
+            "y": 0.1555604641707719,
+            "z": -0.31974251213177923
+          },
+          {
+            "id": 104,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 17.936987480399058,
+            "y": 0.8555604641707719,
+            "z": -0.6197425121317792
+          },
+          {
+            "id": 105,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 20,
+            "residueName": "GLU",
+            "x": 16.936987480399058,
+            "y": -0.6444395358292281,
+            "z": 1.0802574878682207
+          },
+          {
+            "id": 106,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 14.471551053643402,
+            "y": 4.034927210626836,
+            "z": 1.7223608034517612
+          },
+          {
+            "id": 107,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 14.971551053643402,
+            "y": 4.534927210626836,
+            "z": 2.2223608034517612
+          },
+          {
+            "id": 108,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 15.471551053643402,
+            "y": 5.034927210626836,
+            "z": 2.022360803451761
+          },
+          {
+            "id": 109,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 15.771551053643403,
+            "y": 5.734927210626836,
+            "z": 1.7223608034517612
+          },
+          {
+            "id": 110,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 21,
+            "residueName": "ALA",
+            "x": 14.771551053643403,
+            "y": 4.234927210626836,
+            "z": 3.4223608034517614
+          },
+          {
+            "id": 111,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 12.41947214106411,
+            "y": 9.385849336039827,
+            "z": 4.153358042687978
+          },
+          {
+            "id": 112,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 12.91947214106411,
+            "y": 9.885849336039827,
+            "z": 4.653358042687978
+          },
+          {
+            "id": 113,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 13.41947214106411,
+            "y": 10.385849336039827,
+            "z": 4.453358042687978
+          },
+          {
+            "id": 114,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 13.719472141064111,
+            "y": 11.085849336039827,
+            "z": 4.153358042687978
+          },
+          {
+            "id": 115,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 22,
+            "residueName": "ALA",
+            "x": 12.719472141064111,
+            "y": 9.585849336039827,
+            "z": 5.8533580426879785
+          },
+          {
+            "id": 116,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 7.5956465593592455,
+            "y": 11.121585169803826,
+            "z": 6.073642661695522
+          },
+          {
+            "id": 117,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 8.095646559359245,
+            "y": 11.621585169803826,
+            "z": 6.573642661695522
+          },
+          {
+            "id": 118,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 8.595646559359245,
+            "y": 12.121585169803826,
+            "z": 6.373642661695522
+          },
+          {
+            "id": 119,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 8.895646559359246,
+            "y": 12.821585169803825,
+            "z": 6.073642661695522
+          },
+          {
+            "id": 120,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 23,
+            "residueName": "ALA",
+            "x": 7.895646559359245,
+            "y": 11.321585169803825,
+            "z": 7.773642661695522
+          },
+          {
+            "id": 121,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 3.6521790774741447,
+            "y": 13.862656950888518,
+            "z": 7.989340998084845
+          },
+          {
+            "id": 122,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 4.152179077474145,
+            "y": 14.362656950888518,
+            "z": 8.489340998084845
+          },
+          {
+            "id": 123,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 4.652179077474145,
+            "y": 14.862656950888518,
+            "z": 8.289340998084846
+          },
+          {
+            "id": 124,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 4.9521790774741445,
+            "y": 15.562656950888517,
+            "z": 7.989340998084845
+          },
+          {
+            "id": 125,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 24,
+            "residueName": "GLY",
+            "x": 3.9521790774741445,
+            "y": 14.062656950888517,
+            "z": 9.689340998084845
+          },
+          {
+            "id": 126,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -1.1053657370357501,
+            "y": 12.876501381946582,
+            "z": 10.843832906293756
+          },
+          {
+            "id": 127,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -0.6053657370357501,
+            "y": 13.376501381946582,
+            "z": 11.343832906293756
+          },
+          {
+            "id": 128,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -0.10536573703575014,
+            "y": 13.876501381946582,
+            "z": 11.143832906293756
+          },
+          {
+            "id": 129,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": 0.1946342629642499,
+            "y": 14.576501381946581,
+            "z": 10.843832906293756
+          },
+          {
+            "id": 130,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 25,
+            "residueName": "VAL",
+            "x": -0.8053657370357501,
+            "y": 13.076501381946581,
+            "z": 12.543832906293755
+          },
+          {
+            "id": 131,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -6.091734837150088,
+            "y": 15.975994390515375,
+            "z": 12.960624447167175
+          },
+          {
+            "id": 132,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -5.591734837150088,
+            "y": 16.475994390515375,
+            "z": 13.460624447167175
+          },
+          {
+            "id": 133,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -5.091734837150088,
+            "y": 16.975994390515375,
+            "z": 13.260624447167176
+          },
+          {
+            "id": 134,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -4.791734837150088,
+            "y": 17.675994390515374,
+            "z": 12.960624447167175
+          },
+          {
+            "id": 135,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 26,
+            "residueName": "GLY",
+            "x": -5.791734837150088,
+            "y": 16.175994390515374,
+            "z": 14.660624447167175
+          },
+          {
+            "id": 136,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -7.332983212573593,
+            "y": 9.259467872418117,
+            "z": 15.16330987941674
+          },
+          {
+            "id": 137,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -6.832983212573593,
+            "y": 9.759467872418117,
+            "z": 15.66330987941674
+          },
+          {
+            "id": 138,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -6.332983212573593,
+            "y": 10.259467872418117,
+            "z": 15.463309879416741
+          },
+          {
+            "id": 139,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -6.032983212573593,
+            "y": 10.959467872418116,
+            "z": 15.16330987941674
+          },
+          {
+            "id": 140,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 27,
+            "residueName": "LEU",
+            "x": -7.032983212573593,
+            "y": 9.459467872418116,
+            "z": 16.86330987941674
+          },
+          {
+            "id": 141,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -11.618728194048023,
+            "y": 7.617853171035442,
+            "z": 17.592786806002188
+          },
+          {
+            "id": 142,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -11.118728194048023,
+            "y": 8.117853171035442,
+            "z": 18.092786806002188
+          },
+          {
+            "id": 143,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -10.618728194048023,
+            "y": 8.617853171035442,
+            "z": 17.89278680600219
+          },
+          {
+            "id": 144,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -10.318728194048022,
+            "y": 9.317853171035441,
+            "z": 17.592786806002188
+          },
+          {
+            "id": 145,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 28,
+            "residueName": "PHE",
+            "x": -11.318728194048022,
+            "y": 7.817853171035442,
+            "z": 19.292786806002187
+          },
+          {
+            "id": 146,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -15.599427934345142,
+            "y": 5.664892313338169,
+            "z": 19.416423481537368
+          },
+          {
+            "id": 147,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -15.099427934345142,
+            "y": 6.164892313338169,
+            "z": 19.916423481537368
+          },
+          {
+            "id": 148,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -14.599427934345142,
+            "y": 6.664892313338169,
+            "z": 19.71642348153737
+          },
+          {
+            "id": 149,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -14.299427934345141,
+            "y": 7.364892313338169,
+            "z": 19.416423481537368
+          },
+          {
+            "id": 150,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 29,
+            "residueName": "HIS",
+            "x": -15.299427934345141,
+            "y": 5.864892313338169,
+            "z": 21.116423481537367
+          },
+          {
+            "id": 151,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -14.230859288994907,
+            "y": -1.0566552201751116,
+            "z": 21.136707315078638
+          },
+          {
+            "id": 152,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -13.730859288994907,
+            "y": -0.5566552201751116,
+            "z": 21.636707315078638
+          },
+          {
+            "id": 153,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -13.230859288994907,
+            "y": -0.0566552201751116,
+            "z": 21.43670731507864
+          },
+          {
+            "id": 154,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -12.930859288994906,
+            "y": 0.6433447798248884,
+            "z": 21.136707315078638
+          },
+          {
+            "id": 155,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 30,
+            "residueName": "PHE",
+            "x": -13.930859288994906,
+            "y": -0.8566552201751116,
+            "z": 22.836707315078637
+          },
+          {
+            "id": 156,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -12.572803572386649,
+            "y": -5.62240163318421,
+            "z": 23.500555699312102
+          },
+          {
+            "id": 157,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -12.072803572386649,
+            "y": -5.12240163318421,
+            "z": 24.000555699312102
+          },
+          {
+            "id": 158,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -11.572803572386649,
+            "y": -4.62240163318421,
+            "z": 23.800555699312103
+          },
+          {
+            "id": 159,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -11.272803572386648,
+            "y": -3.9224016331842098,
+            "z": 23.500555699312102
+          },
+          {
+            "id": 160,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 31,
+            "residueName": "GLY",
+            "x": -12.272803572386648,
+            "y": -5.42240163318421,
+            "z": 25.2005556993121
+          },
+          {
+            "id": 161,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -10.504203547242966,
+            "y": -8.99375366374126,
+            "z": 25.614083357164784
+          },
+          {
+            "id": 162,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -10.004203547242966,
+            "y": -8.49375366374126,
+            "z": 26.114083357164784
+          },
+          {
+            "id": 163,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -9.504203547242966,
+            "y": -7.993753663741259,
+            "z": 25.914083357164785
+          },
+          {
+            "id": 164,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -9.204203547242965,
+            "y": -7.293753663741259,
+            "z": 25.614083357164784
+          },
+          {
+            "id": 165,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 32,
+            "residueName": "HIS",
+            "x": -10.204203547242965,
+            "y": -8.79375366374126,
+            "z": 27.314083357164783
+          },
+          {
+            "id": 166,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -9.235967095986412,
+            "y": -12.028924205463863,
+            "z": 27.62702786005284
+          },
+          {
+            "id": 167,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -8.735967095986412,
+            "y": -11.528924205463863,
+            "z": 28.12702786005284
+          },
+          {
+            "id": 168,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -8.235967095986412,
+            "y": -11.028924205463863,
+            "z": 27.927027860052842
+          },
+          {
+            "id": 169,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -7.935967095986412,
+            "y": -10.328924205463863,
+            "z": 27.62702786005284
+          },
+          {
+            "id": 170,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 33,
+            "residueName": "HIS",
+            "x": -8.935967095986411,
+            "y": -11.828924205463863,
+            "z": 29.32702786005284
+          },
+          {
+            "id": 171,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -5.054516088385399,
+            "y": -13.660247767775092,
+            "z": 29.984068658304572
+          },
+          {
+            "id": 172,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -4.554516088385399,
+            "y": -13.160247767775092,
+            "z": 30.484068658304572
+          },
+          {
+            "id": 173,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -4.054516088385399,
+            "y": -12.660247767775092,
+            "z": 30.284068658304573
+          },
+          {
+            "id": 174,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -3.754516088385399,
+            "y": -11.960247767775092,
+            "z": 29.984068658304572
+          },
+          {
+            "id": 175,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 34,
+            "residueName": "VAL",
+            "x": -4.754516088385399,
+            "y": -13.460247767775092,
+            "z": 31.68406865830457
+          },
+          {
+            "id": 176,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -1.497353552091233,
+            "y": -15.852465808089619,
+            "z": 32.2035931279122
+          },
+          {
+            "id": 177,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -0.9973535520912331,
+            "y": -15.352465808089619,
+            "z": 32.7035931279122
+          },
+          {
+            "id": 178,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -0.4973535520912331,
+            "y": -14.852465808089619,
+            "z": 32.5035931279122
+          },
+          {
+            "id": 179,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -0.19735355209123306,
+            "y": -14.15246580808962,
+            "z": 32.2035931279122
+          },
+          {
+            "id": 180,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 35,
+            "residueName": "TYR",
+            "x": -1.197353552091233,
+            "y": -15.65246580808962,
+            "z": 33.9035931279122
+          },
+          {
+            "id": 181,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 3.6308130810505848,
+            "y": -12.720231812380241,
+            "z": 34.780968745900466
+          },
+          {
+            "id": 182,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 4.130813081050585,
+            "y": -12.220231812380241,
+            "z": 35.280968745900466
+          },
+          {
+            "id": 183,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 4.630813081050585,
+            "y": -11.720231812380241,
+            "z": 35.08096874590046
+          },
+          {
+            "id": 184,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 4.930813081050585,
+            "y": -11.020231812380242,
+            "z": 34.780968745900466
+          },
+          {
+            "id": 185,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 36,
+            "residueName": "ASP",
+            "x": 3.9308130810505846,
+            "y": -12.520231812380242,
+            "z": 36.48096874590047
+          },
+          {
+            "id": 186,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 8.020433849666826,
+            "y": -10.861453962930483,
+            "z": 37.079301910603505
+          },
+          {
+            "id": 187,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 8.520433849666826,
+            "y": -10.361453962930483,
+            "z": 37.579301910603505
+          },
+          {
+            "id": 188,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 9.020433849666826,
+            "y": -9.861453962930483,
+            "z": 37.3793019106035
+          },
+          {
+            "id": 189,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 9.320433849666827,
+            "y": -9.161453962930484,
+            "z": 37.079301910603505
+          },
+          {
+            "id": 190,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 37,
+            "residueName": "ASP",
+            "x": 8.320433849666827,
+            "y": -10.661453962930484,
+            "z": 38.77930191060351
+          },
+          {
+            "id": 191,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 12.809601466875195,
+            "y": -10.866207644523758,
+            "z": 38.78518342758944
+          },
+          {
+            "id": 192,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 13.309601466875195,
+            "y": -10.366207644523758,
+            "z": 39.28518342758944
+          },
+          {
+            "id": 193,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 13.809601466875195,
+            "y": -9.866207644523758,
+            "z": 39.085183427589435
+          },
+          {
+            "id": 194,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 14.109601466875196,
+            "y": -9.166207644523759,
+            "z": 38.78518342758944
+          },
+          {
+            "id": 195,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 38,
+            "residueName": "GLY",
+            "x": 13.109601466875196,
+            "y": -10.666207644523759,
+            "z": 40.48518342758944
+          },
+          {
+            "id": 196,
+            "name": "N",
+            "element": "N",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 15.594567165826525,
+            "y": -6.427249714315639,
+            "z": 41.32906203228304
+          },
+          {
+            "id": 197,
+            "name": "CA",
+            "element": "C",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 16.094567165826525,
+            "y": -5.927249714315639,
+            "z": 41.82906203228304
+          },
+          {
+            "id": 198,
+            "name": "C",
+            "element": "C",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 16.594567165826525,
+            "y": -5.427249714315639,
+            "z": 41.62906203228304
+          },
+          {
+            "id": 199,
+            "name": "O",
+            "element": "O",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 16.894567165826526,
+            "y": -4.727249714315639,
+            "z": 41.32906203228304
+          },
+          {
+            "id": 200,
+            "name": "CB",
+            "element": "C",
+            "residueIndex": 39,
+            "residueName": "ALA",
+            "x": 15.894567165826526,
+            "y": -6.227249714315639,
+            "z": 43.02906203228304
+          }
+        ],
+        "ligandAtoms": [
+          {
+            "id": 201,
+            "name": "C1",
+            "element": "C",
+            "x": -3.0220248062032624,
+            "y": -3.0220248062032624,
+            "z": -3.0220248062032624
+          },
+          {
+            "id": 202,
+            "name": "C2",
+            "element": "C",
+            "x": 1.545999212001334,
+            "y": 2.78026808339564,
+            "z": -2.901520521623752
+          },
+          {
+            "id": 203,
+            "name": "N3",
+            "element": "N",
+            "x": -2.6668231779945017,
+            "y": 2.5638447910805553,
+            "z": 5.505076179764728
+          },
+          {
+            "id": 204,
+            "name": "O4",
+            "element": "O",
+            "x": -5.903222253378772,
+            "y": -1.4011647996019292,
+            "z": -5.693493472208502
+          },
+          {
+            "id": 205,
+            "name": "C5",
+            "element": "C",
+            "x": 1.397946156859689,
+            "y": 1.9926810868182656,
+            "z": -1.3586337875112804
+          },
+          {
+            "id": 206,
+            "name": "C6",
+            "element": "C",
+            "x": -1.4011647996019292,
+            "y": -2.3021194973443926,
+            "z": -5.174753981817048
+          },
+          {
+            "id": 207,
+            "name": "O7",
+            "element": "O",
+            "x": -2.572588347371493,
+            "y": 4.562067042294075,
+            "z": 2.8135865133281186
+          },
+          {
+            "id": 208,
+            "name": "C8",
+            "element": "C",
+            "x": -5.693493472208502,
+            "y": -5.174753981817048,
+            "z": 1.1685771279080654
+          },
+          {
+            "id": 209,
+            "name": "F9",
+            "element": "F",
+            "x": 0.31442602697777033,
+            "y": -0.042095205550140236,
+            "z": 4.442322083015824
+          },
+          {
+            "id": 210,
+            "name": "S10",
+            "element": "S",
+            "x": -4.75286115497147,
+            "y": -0.49544222157419426,
+            "z": -2.7474690222297795
+          },
+          {
+            "id": 211,
+            "name": "C11",
+            "element": "C",
+            "x": 4.562067042294075,
+            "y": -5.984121312547359,
+            "z": 3.64898870500474
+          },
+          {
+            "id": 212,
+            "name": "N12",
+            "element": "N",
+            "x": 1.9094861520163704,
+            "y": -0.272117410251667,
+            "z": -2.6136260041384958
+          },
+          {
+            "id": 213,
+            "name": "C13",
+            "element": "C",
+            "x": -0.15843519924965221,
+            "y": 0.2683296414211327,
+            "z": 1.5887935141145135
+          },
+          {
+            "id": 214,
+            "name": "C14",
+            "element": "C",
+            "x": -3.5532827731221914,
+            "y": -1.2649909616848163,
+            "z": 1.0392025431829097
+          },
+          {
+            "id": 215,
+            "name": "N15",
+            "element": "N",
+            "x": 2.8135865133281186,
+            "y": 3.64898870500474,
+            "z": 1.7456556951292441
+          },
+          {
+            "id": 216,
+            "name": "O16",
+            "element": "O",
+            "x": -0.49544222157419426,
+            "y": 1.6232035428765812,
+            "z": 1.9609988722259004
+          },
+          {
+            "id": 217,
+            "name": "C17",
+            "element": "C",
+            "x": -5.765830342636036,
+            "y": 5.913441672026238,
+            "z": 3.673761421116069
+          }
+        ],
+        "bonds": [
+          {
+            "from": 1,
+            "to": 2,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 9,
+            "to": 10,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 11,
+            "to": 12,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 12,
+            "to": 13,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 13,
+            "to": 14,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 14,
+            "to": 15,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 16,
+            "to": 17,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 17,
+            "to": 18,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 18,
+            "to": 19,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 19,
+            "to": 20,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 21,
+            "to": 22,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 22,
+            "to": 23,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 23,
+            "to": 24,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 24,
+            "to": 25,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 26,
+            "to": 27,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 27,
+            "to": 28,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 28,
+            "to": 29,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 29,
+            "to": 30,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 31,
+            "to": 32,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 32,
+            "to": 33,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 33,
+            "to": 34,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 34,
+            "to": 35,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 36,
+            "to": 37,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 37,
+            "to": 38,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 38,
+            "to": 39,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 39,
+            "to": 40,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 41,
+            "to": 42,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 42,
+            "to": 43,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 43,
+            "to": 44,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 44,
+            "to": 45,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 46,
+            "to": 47,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 47,
+            "to": 48,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 48,
+            "to": 49,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 49,
+            "to": 50,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 51,
+            "to": 52,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 52,
+            "to": 53,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 53,
+            "to": 54,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 54,
+            "to": 55,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 56,
+            "to": 57,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 57,
+            "to": 58,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 58,
+            "to": 59,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 59,
+            "to": 60,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 61,
+            "to": 62,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 62,
+            "to": 63,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 63,
+            "to": 64,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 64,
+            "to": 65,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 66,
+            "to": 67,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 67,
+            "to": 68,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 68,
+            "to": 69,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 69,
+            "to": 70,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 71,
+            "to": 72,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 72,
+            "to": 73,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 73,
+            "to": 74,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 74,
+            "to": 75,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 76,
+            "to": 77,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 77,
+            "to": 78,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 78,
+            "to": 79,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 79,
+            "to": 80,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 81,
+            "to": 82,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 82,
+            "to": 83,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 83,
+            "to": 84,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 84,
+            "to": 85,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 86,
+            "to": 87,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 87,
+            "to": 88,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 88,
+            "to": 89,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 89,
+            "to": 90,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 91,
+            "to": 92,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 92,
+            "to": 93,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 93,
+            "to": 94,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 94,
+            "to": 95,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 96,
+            "to": 97,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 97,
+            "to": 98,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 98,
+            "to": 99,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 99,
+            "to": 100,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 101,
+            "to": 102,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 102,
+            "to": 103,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 103,
+            "to": 104,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 104,
+            "to": 105,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 106,
+            "to": 107,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 107,
+            "to": 108,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 108,
+            "to": 109,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 109,
+            "to": 110,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 111,
+            "to": 112,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 112,
+            "to": 113,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 113,
+            "to": 114,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 114,
+            "to": 115,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 116,
+            "to": 117,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 117,
+            "to": 118,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 118,
+            "to": 119,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 119,
+            "to": 120,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 121,
+            "to": 122,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 122,
+            "to": 123,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 123,
+            "to": 124,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 124,
+            "to": 125,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 126,
+            "to": 127,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 127,
+            "to": 128,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 128,
+            "to": 129,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 129,
+            "to": 130,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 131,
+            "to": 132,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 132,
+            "to": 133,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 133,
+            "to": 134,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 134,
+            "to": 135,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 136,
+            "to": 137,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 137,
+            "to": 138,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 138,
+            "to": 139,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 139,
+            "to": 140,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 141,
+            "to": 142,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 142,
+            "to": 143,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 143,
+            "to": 144,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 144,
+            "to": 145,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 146,
+            "to": 147,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 147,
+            "to": 148,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 148,
+            "to": 149,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 149,
+            "to": 150,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 151,
+            "to": 152,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 152,
+            "to": 153,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 153,
+            "to": 154,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 154,
+            "to": 155,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 156,
+            "to": 157,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 157,
+            "to": 158,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 158,
+            "to": 159,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 159,
+            "to": 160,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 161,
+            "to": 162,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 162,
+            "to": 163,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 163,
+            "to": 164,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 164,
+            "to": 165,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 166,
+            "to": 167,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 167,
+            "to": 168,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 168,
+            "to": 169,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 169,
+            "to": 170,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 171,
+            "to": 172,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 172,
+            "to": 173,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 173,
+            "to": 174,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 174,
+            "to": 175,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 176,
+            "to": 177,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 177,
+            "to": 178,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 178,
+            "to": 179,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 179,
+            "to": 180,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 181,
+            "to": 182,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 182,
+            "to": 183,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 183,
+            "to": 184,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 184,
+            "to": 185,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 186,
+            "to": 187,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 187,
+            "to": 188,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 188,
+            "to": 189,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 189,
+            "to": 190,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 191,
+            "to": 192,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 192,
+            "to": 193,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 193,
+            "to": 194,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 194,
+            "to": 195,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 196,
+            "to": 197,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 197,
+            "to": 198,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 198,
+            "to": 199,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 199,
+            "to": 200,
+            "type": 1,
+            "isProtein": true
+          },
+          {
+            "from": 201,
+            "to": 202,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 202,
+            "to": 203,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 203,
+            "to": 204,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 204,
+            "to": 205,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 205,
+            "to": 206,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 206,
+            "to": 207,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 207,
+            "to": 208,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 208,
+            "to": 209,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 209,
+            "to": 210,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 210,
+            "to": 211,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 211,
+            "to": 212,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 212,
+            "to": 213,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 213,
+            "to": 214,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 214,
+            "to": 215,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 215,
+            "to": 216,
+            "type": 2,
+            "isProtein": false
+          },
+          {
+            "from": 216,
+            "to": 217,
+            "type": 1,
+            "isProtein": false
+          },
+          {
+            "from": 201,
+            "to": 206,
+            "type": 1,
+            "isProtein": false
+          }
+        ]
+      },
+      "timestamp": "2026-07-19T18:12:13.430Z"
     }
   ],
   "logs": [
@@ -16783,6 +23406,71 @@
       "level": "info",
       "message": "Molecular Docking simulation completed for Ritonavir inside 6LU7 (-8.4 kcal/mol)",
       "timestamp": "2026-07-19T17:30:37.919Z"
+    },
+    {
+      "level": "info",
+      "message": "Server launched on port 3000",
+      "timestamp": "2026-07-19T17:32:35.311Z"
+    },
+    {
+      "level": "info",
+      "message": "Server launched on port 3000",
+      "timestamp": "2026-07-19T17:32:39.690Z"
+    },
+    {
+      "level": "info",
+      "message": "Server launched on port 3000",
+      "timestamp": "2026-07-19T17:55:55.147Z"
+    },
+    {
+      "level": "info",
+      "message": "Server launched on port 3000",
+      "timestamp": "2026-07-19T17:56:04.590Z"
+    },
+    {
+      "level": "info",
+      "message": "DDI prediction request: Sildenafil + Nitroglycerin",
+      "timestamp": "2026-07-19T18:08:15.535Z"
+    },
+    {
+      "level": "info",
+      "message": "Prediction saved. ID: p_cgpzqrzb7, Severity: Contraindicated",
+      "timestamp": "2026-07-19T18:08:22.522Z"
+    },
+    {
+      "level": "info",
+      "message": "Docking Simulation requested: Paxlovid into 6LU7",
+      "timestamp": "2026-07-19T18:08:30.335Z"
+    },
+    {
+      "level": "info",
+      "message": "Molecular Docking simulation completed for Paxlovid inside 6LU7 (-8.4 kcal/mol)",
+      "timestamp": "2026-07-19T18:08:30.353Z"
+    },
+    {
+      "level": "info",
+      "message": "Server launched on port 3000",
+      "timestamp": "2026-07-19T18:11:51.742Z"
+    },
+    {
+      "level": "info",
+      "message": "DDI prediction request: Warfarin + Aspirin",
+      "timestamp": "2026-07-19T18:11:58.290Z"
+    },
+    {
+      "level": "info",
+      "message": "Prediction saved. ID: p_gvdubdjef, Severity: Major",
+      "timestamp": "2026-07-19T18:12:09.283Z"
+    },
+    {
+      "level": "info",
+      "message": "Docking Simulation requested: Paxlovid into 6LU7",
+      "timestamp": "2026-07-19T18:12:13.424Z"
+    },
+    {
+      "level": "info",
+      "message": "Molecular Docking simulation completed for Paxlovid inside 6LU7 (-8.4 kcal/mol)",
+      "timestamp": "2026-07-19T18:12:13.446Z"
     }
   ]
 }
