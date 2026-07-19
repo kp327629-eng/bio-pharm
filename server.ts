@@ -647,164 +647,175 @@ The JSON object must match this schema exactly:
 
 // 4. Molecular Docking Engine Simulation
 app.post("/api/dock", (req, res) => {
-  const { proteinId, ligandId, gridBox, userId } = req.body;
-  if (!proteinId || !ligandId) {
-    return res.status(400).json({ error: "Protein ID (PDB) and Ligand ID are required." });
-  }
+  try {
+    const { proteinId, ligandId, gridBox, userId } = req.body;
+    if (!proteinId || !ligandId) {
+      return res.status(400).json({ error: "Protein ID (PDB) and Ligand ID are required." });
+    }
 
-  addLog("info", `Docking Simulation requested: ${ligandId} into ${proteinId}`);
-
-  // High-fidelity Mock coordinate generator for PDB structures to fuel 3D visualizations
-  // Generate random protein structures and ligand positions that fit nicely
-  const generateProteinLigandCoordinates = (pId: string, lId: string) => {
-    const proteinAtoms: any[] = [];
-    const ligandAtoms: any[] = [];
-    const bonds: any[] = [];
-
-    // Let's seed coordinates based on the IDs
-    const seed = pId.charCodeAt(0) + (lId.charCodeAt(0) || 0);
-    const rand = (min: number, max: number, offset = 0) => {
-      const x = Math.sin(seed + offset) * 10000;
-      return min + (Math.abs(x - Math.floor(x)) * (max - min));
+    // Sanitize gridBox coordinates to avoid crash if null or undefined
+    const box = {
+      x: typeof gridBox?.x === "number" ? gridBox.x : -10.5,
+      y: typeof gridBox?.y === "number" ? gridBox.y : 12.3,
+      z: typeof gridBox?.z === "number" ? gridBox.z : 68.1,
+      sizeX: typeof gridBox?.sizeX === "number" ? gridBox.sizeX : 20,
+      sizeY: typeof gridBox?.sizeY === "number" ? gridBox.sizeY : 20,
+      sizeZ: typeof gridBox?.sizeZ === "number" ? gridBox.sizeZ : 20,
     };
 
-    // Generate a main backbone of the protein (Alpha carbons forming a helix or loop)
-    const residueNames = ["ALA", "GLU", "CYS", "HIS", "LEU", "GLY", "VAL", "PHE", "ASP", "TYR"];
-    const atomNames = ["N", "CA", "C", "O", "CB"];
-    const numResidues = 40; // Represent the active site pocket
+    addLog("info", `Docking Simulation requested: ${ligandId} into ${proteinId}`);
 
-    let atomId = 1;
-    for (let r = 0; r < numResidues; r++) {
-      const resName = residueNames[Math.floor(rand(0, residueNames.length, r * 3))];
-      // Helical active pocket pathway
-      const t = (r / numResidues) * Math.PI * 4;
-      const radius = 15 + rand(-2, 2, r * 7);
-      const baseX = radius * Math.cos(t) + rand(-1, 1, r);
-      const baseY = radius * Math.sin(t) + rand(-1, 1, r * 1.5);
-      const baseZ = (r - numResidues / 2) * 2.2 + rand(-0.5, 0.5, r * 2);
+    // High-fidelity Mock coordinate generator for PDB structures to fuel 3D visualizations
+    // Generate random protein structures and ligand positions that fit nicely
+    const generateProteinLigandCoordinates = (pId: string, lId: string) => {
+      const proteinAtoms: any[] = [];
+      const ligandAtoms: any[] = [];
+      const bonds: any[] = [];
 
-      // Add a few atoms per residue
-      const atomsInResidue = [
-        { name: "N", dx: -0.5, dy: -0.5, dz: -0.5, elem: "N" },
-        { name: "CA", dx: 0, dy: 0, dz: 0, elem: "C" },
-        { name: "C", dx: 0.5, dy: 0.5, dz: -0.2, elem: "C" },
-        { name: "O", dx: 0.8, dy: 1.2, dz: -0.5, elem: "O" },
-        { name: "CB", dx: -0.2, dy: -0.3, dz: 1.2, elem: "C" },
-      ];
+      // Let's seed coordinates based on the IDs
+      const seed = pId.charCodeAt(0) + (lId.charCodeAt(0) || 0);
+      const rand = (min: number, max: number, offset = 0) => {
+        const x = Math.sin(seed + offset) * 10000;
+        return min + (Math.abs(x - Math.floor(x)) * (max - min));
+      };
 
-      const resAtomIds: number[] = [];
-      atomsInResidue.forEach((atm, aIdx) => {
-        const id = atomId++;
-        resAtomIds.push(id);
-        proteinAtoms.push({
-          id,
-          name: atm.name,
-          element: atm.elem,
-          residueIndex: r,
-          residueName: resName,
-          x: baseX + atm.dx,
-          y: baseY + atm.dy,
-          z: baseZ + atm.dz,
+      // Generate a main backbone of the protein (Alpha carbons forming a helix or loop)
+      const residueNames = ["ALA", "GLU", "CYS", "HIS", "LEU", "GLY", "VAL", "PHE", "ASP", "TYR"];
+      const atomNames = ["N", "CA", "C", "O", "CB"];
+      const numResidues = 40; // Represent the active site pocket
+
+      let atomId = 1;
+      for (let r = 0; r < numResidues; r++) {
+        const resName = residueNames[Math.floor(rand(0, residueNames.length, r * 3))];
+        // Helical active pocket pathway
+        const t = (r / numResidues) * Math.PI * 4;
+        const radius = 15 + rand(-2, 2, r * 7);
+        const baseX = radius * Math.cos(t) + rand(-1, 1, r);
+        const baseY = radius * Math.sin(t) + rand(-1, 1, r * 1.5);
+        const baseZ = (r - numResidues / 2) * 2.2 + rand(-0.5, 0.5, r * 2);
+
+        // Add a few atoms per residue
+        const atomsInResidue = [
+          { name: "N", dx: -0.5, dy: -0.5, dz: -0.5, elem: "N" },
+          { name: "CA", dx: 0, dy: 0, dz: 0, elem: "C" },
+          { name: "C", dx: 0.5, dy: 0.5, dz: -0.2, elem: "C" },
+          { name: "O", dx: 0.8, dy: 1.2, dz: -0.5, elem: "O" },
+          { name: "CB", dx: -0.2, dy: -0.3, dz: 1.2, elem: "C" },
+        ];
+
+        const resAtomIds: number[] = [];
+        atomsInResidue.forEach((atm, aIdx) => {
+          const id = atomId++;
+          resAtomIds.push(id);
+          proteinAtoms.push({
+            id,
+            name: atm.name,
+            element: atm.elem,
+            residueIndex: r,
+            residueName: resName,
+            x: baseX + atm.dx,
+            y: baseY + atm.dy,
+            z: baseZ + atm.dz,
+          });
         });
-      });
 
-      // Connect peptide bonds
-      for (let i = 0; i < resAtomIds.length - 1; i++) {
-        bonds.push({ from: resAtomIds[i], to: resAtomIds[i + 1], type: 1, isProtein: true });
+        // Connect peptide bonds
+        for (let i = 0; i < resAtomIds.length - 1; i++) {
+          bonds.push({ from: resAtomIds[i], to: resAtomIds[i + 1], type: 1, isProtein: true });
+        }
       }
-    }
 
-    // Generate Ligand atoms inside the pocket (offset center of docking)
-    const ligandElements = ["C", "C", "N", "O", "C", "C", "O", "C", "F", "S", "C", "N"];
-    const numLigandAtoms = Math.min(25, Math.floor(rand(10, 30, 99)));
-    const ligAtomOffset = atomId;
+      // Generate Ligand atoms inside the pocket (offset center of docking)
+      const ligandElements = ["C", "C", "N", "O", "C", "C", "O", "C", "F", "S", "C", "N"];
+      const numLigandAtoms = Math.min(25, Math.floor(rand(10, 30, 99)));
+      const ligAtomOffset = atomId;
 
-    for (let l = 0; l < numLigandAtoms; l++) {
-      const id = ligAtomOffset + l;
-      // Ligand centered in pocket with some offsets
-      const lx = rand(-6, 6, l * 2.1);
-      const ly = rand(-6, 6, l * 3.5);
-      const lz = rand(-6, 6, l * 4.9);
-      const elem = ligandElements[l % ligandElements.length];
+      for (let l = 0; l < numLigandAtoms; l++) {
+        const id = ligAtomOffset + l;
+        // Ligand centered in pocket with some offsets
+        const lx = rand(-6, 6, l * 2.1);
+        const ly = rand(-6, 6, l * 3.5);
+        const lz = rand(-6, 6, l * 4.9);
+        const elem = ligandElements[l % ligandElements.length];
 
-      ligandAtoms.push({
-        id,
-        name: `${elem}${l + 1}`,
-        element: elem,
-        x: lx,
-        y: ly,
-        z: lz,
-      });
+        ligandAtoms.push({
+          id,
+          name: `${elem}${l + 1}`,
+          element: elem,
+          x: lx,
+          y: ly,
+          z: lz,
+        });
 
-      // Chain ligand atoms sequentially for representation
-      if (l > 0) {
-        bonds.push({ from: id - 1, to: id, type: l % 3 === 0 ? 2 : 1, isProtein: false });
+        // Chain ligand atoms sequentially for representation
+        if (l > 0) {
+          bonds.push({ from: id - 1, to: id, type: l % 3 === 0 ? 2 : 1, isProtein: false });
+        }
       }
-    }
 
-    // Inter-bonds for ring structures in the ligand
-    if (numLigandAtoms > 6) {
-      bonds.push({ from: ligAtomOffset, to: ligAtomOffset + 5, type: 1, isProtein: false });
-    }
+      // Inter-bonds for ring structures in the ligand
+      if (numLigandAtoms > 6) {
+        bonds.push({ from: ligAtomOffset, to: ligAtomOffset + 5, type: 1, isProtein: false });
+      }
 
-    return { proteinAtoms, ligandAtoms, bonds };
-  };
+      return { proteinAtoms, ligandAtoms, bonds };
+    };
 
-  // Pre-configured binding energies and residue interactors for high educational value
-  const standardDockingRuns: Record<string, any> = {
-    "6LU7": {
-      name: "SARS-CoV-2 Main Protease (Mpro)",
-      affinity: -8.4,
+    // Pre-configured binding energies and residue interactors for high educational value
+    const standardDockingRuns: Record<string, any> = {
+      "6LU7": {
+        name: "SARS-CoV-2 Main Protease (Mpro)",
+        affinity: -8.4,
+        residues: [
+          { residue: "Glu166", interactionType: "Hydrogen Bond", distance: 2.8 },
+          { residue: "His41", interactionType: "Pi-Stacking", distance: 3.5 },
+          { residue: "Cys145", interactionType: "Hydrophobic", distance: 3.2 },
+        ],
+      },
+      "1M17": {
+        name: "Epidermal Growth Factor Receptor (EGFR)",
+        affinity: -9.1,
+        residues: [
+          { residue: "Met793", interactionType: "Hydrogen Bond", distance: 2.5 },
+          { residue: "Thr854", interactionType: "Hydrophobic", distance: 3.6 },
+          { residue: "Leu718", interactionType: "Halogen Bond", distance: 2.9 },
+        ],
+      },
+      "4EY5": {
+        name: "Acetylcholinesterase (AChE)",
+        affinity: -11.2,
+        residues: [
+          { residue: "Trp286", interactionType: "Pi-Stacking", distance: 3.3 },
+          { residue: "Tyr124", interactionType: "Hydrogen Bond", distance: 2.7 },
+          { residue: "Phe338", interactionType: "Hydrophobic", distance: 3.4 },
+        ],
+      },
+      "1HSG": {
+        name: "HIV-1 Protease",
+        affinity: -9.8,
+        residues: [
+          { residue: "Asp25", interactionType: "Hydrogen Bond", distance: 2.6 },
+          { residue: "Ile50", interactionType: "Water-Mediated H-Bond", distance: 3.1 },
+          { residue: "Val82", interactionType: "Hydrophobic", distance: 3.8 },
+        ],
+      },
+    };
+
+    const selectedRun = standardDockingRuns[proteinId] || {
+      name: `PDB Protein target ${proteinId}`,
+      affinity: -1 * (Math.floor(Math.random() * 4) + 6.2), // Custom heuristic affinity -6.2 to -9.2
       residues: [
-        { residue: "Glu166", interactionType: "Hydrogen Bond", distance: 2.8 },
-        { residue: "His41", interactionType: "Pi-Stacking", distance: 3.5 },
-        { residue: "Cys145", interactionType: "Hydrophobic", distance: 3.2 },
+        { residue: "Lys102", interactionType: "Hydrogen Bond", distance: 2.7 },
+        { residue: "Phe220", interactionType: "Pi-Stacking", distance: 3.6 },
+        { residue: "Asp88", interactionType: "Hydrophobic", distance: 3.3 },
       ],
-    },
-    "1M17": {
-      name: "Epidermal Growth Factor Receptor (EGFR)",
-      affinity: -9.1,
-      residues: [
-        { residue: "Met793", interactionType: "Hydrogen Bond", distance: 2.5 },
-        { residue: "Thr854", interactionType: "Hydrophobic", distance: 3.6 },
-        { residue: "Leu718", interactionType: "Halogen Bond", distance: 2.9 },
-      ],
-    },
-    "4EY5": {
-      name: "Acetylcholinesterase (AChE)",
-      affinity: -11.2,
-      residues: [
-        { residue: "Trp286", interactionType: "Pi-Stacking", distance: 3.3 },
-        { residue: "Tyr124", interactionType: "Hydrogen Bond", distance: 2.7 },
-        { residue: "Phe338", interactionType: "Hydrophobic", distance: 3.4 },
-      ],
-    },
-    "1HSG": {
-      name: "HIV-1 Protease",
-      affinity: -9.8,
-      residues: [
-        { residue: "Asp25", interactionType: "Hydrogen Bond", distance: 2.6 },
-        { residue: "Ile50", interactionType: "Water-Mediated H-Bond", distance: 3.1 },
-        { residue: "Val82", interactionType: "Hydrophobic", distance: 3.8 },
-      ],
-    },
-  };
+    };
 
-  const selectedRun = standardDockingRuns[proteinId] || {
-    name: `PDB Protein target ${proteinId}`,
-    affinity: -1 * (Math.floor(Math.random() * 4) + 6.2), // Custom heuristic affinity -6.2 to -9.2
-    residues: [
-      { residue: "Lys102", interactionType: "Hydrogen Bond", distance: 2.7 },
-      { residue: "Phe220", interactionType: "Pi-Stacking", distance: 3.6 },
-      { residue: "Asp88", interactionType: "Hydrophobic", distance: 3.3 },
-    ],
-  };
-
-  const dockingLog = `AutoDock Vina docking run details:
-Command: vina --receptor receptor.pdbqt --ligand ligand.pdbqt --center_x ${gridBox.x} --center_y ${gridBox.y} --center_z ${gridBox.z} --size_x ${gridBox.sizeX} --size_y ${gridBox.sizeY} --size_z ${gridBox.sizeZ}
+    const dockingLog = `AutoDock Vina docking run details:
+Command: vina --receptor receptor.pdbqt --ligand ligand.pdbqt --center_x ${box.x} --center_y ${box.y} --center_z ${box.z} --size_x ${box.sizeX} --size_y ${box.sizeY} --size_z ${box.sizeZ}
 Vina search space dimensions:
-  Center coordinates: X:${gridBox.x}, Y:${gridBox.y}, Z:${gridBox.z}
-  Size (Angstroms): X:${gridBox.sizeX}, Y:${gridBox.sizeY}, Z:${gridBox.sizeZ}
+  Center coordinates: X:${box.x}, Y:${box.y}, Z:${box.z}
+  Size (Angstroms): X:${box.sizeX}, Y:${box.sizeY}, Z:${box.sizeZ}
 Initializing Monte Carlo global optimization (exhaustiveness=8)...
 Exploring 25 torsional search angles...
 Binding affinity mode 1: ${selectedRun.affinity} kcal/mol (RMSD l.b. 0.0, RMSD u.b. 0.0)
@@ -812,29 +823,34 @@ Binding affinity mode 2: ${(selectedRun.affinity + 0.4).toFixed(1)} kcal/mol (RM
 Binding affinity mode 3: ${(selectedRun.affinity + 0.7).toFixed(1)} kcal/mol (RMSD l.b. 1.9, RMSD u.b. 3.1)
 Successful docking completion. Interacting residues identified in active site cavity.`;
 
-  const structures = generateProteinLigandCoordinates(proteinId, ligandId);
+    const structures = generateProteinLigandCoordinates(proteinId, ligandId);
 
-  const newDocking = {
-    id: "d_" + Math.random().toString(36).substr(2, 9),
-    userId: userId || "u1",
-    proteinId,
-    proteinName: selectedRun.name,
-    ligandId,
-    ligandName: `${ligandId} (Docked Ligand)`,
-    bindingAffinity: selectedRun.affinity,
-    interactingResidues: selectedRun.residues,
-    gridBox,
-    log: dockingLog,
-    structures, // Fueling the interactive 3D browser directly!
-    timestamp: new Date().toISOString(),
-  };
+    const newDocking = {
+      id: "d_" + Math.random().toString(36).substr(2, 9),
+      userId: userId || "u1",
+      proteinId,
+      proteinName: selectedRun.name,
+      ligandId,
+      ligandName: `${ligandId} (Docked Ligand)`,
+      bindingAffinity: selectedRun.affinity,
+      interactingResidues: selectedRun.residues,
+      gridBox: box,
+      log: dockingLog,
+      structures, // Fueling the interactive 3D browser directly!
+      timestamp: new Date().toISOString(),
+    };
 
-  const db = getDb();
-  db.docking.push(newDocking);
-  saveDb(db);
-  addLog("info", `Molecular Docking simulation completed for ${ligandId} inside ${proteinId} (${selectedRun.affinity} kcal/mol)`);
+    const db = getDb();
+    db.docking.push(newDocking);
+    saveDb(db);
+    addLog("info", `Molecular Docking simulation completed for ${ligandId} inside ${proteinId} (${selectedRun.affinity} kcal/mol)`);
 
-  res.json(newDocking);
+    res.json(newDocking);
+  } catch (err: any) {
+    console.error("Docking API Error:", err);
+    addLog("error", `Docking simulation failed: ${err.message}`);
+    res.status(500).json({ error: "Docking run simulation failed", details: err.message });
+  }
 });
 
 // 5. Get History List

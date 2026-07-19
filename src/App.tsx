@@ -139,31 +139,33 @@ export default function App() {
   const loadData = async () => {
     try {
       const histRes = await fetch("/api/history");
-      if (histRes.ok) {
-        const histData = await histRes.json();
-        setPredictionsHistory(histData.predictions);
-        setDockingHistory(histData.docking);
+      if (!histRes.ok) {
+        throw new Error(`Failed to fetch history (status ${histRes.status})`);
+      }
+      const histData = await histRes.json();
+      setPredictionsHistory(histData.predictions);
+      setDockingHistory(histData.docking);
 
-        // Save to cache
-        safeStorage.setItem("biopharma_predictions", JSON.stringify(histData.predictions));
-        safeStorage.setItem("biopharma_docking", JSON.stringify(histData.docking));
+      // Save to cache
+      safeStorage.setItem("biopharma_predictions", JSON.stringify(histData.predictions));
+      safeStorage.setItem("biopharma_docking", JSON.stringify(histData.docking));
 
-        // Auto-select latest docking for visualization if present
-        if (histData.docking.length > 0 && !activeDocking) {
-          setActiveDocking(histData.docking[0]);
-        }
-        // Auto-select latest prediction if present
-        if (histData.predictions.length > 0 && !activePrediction) {
-          setActivePrediction(histData.predictions[0]);
-        }
+      // Auto-select latest docking for visualization if present
+      if (histData.docking.length > 0 && !activeDocking) {
+        setActiveDocking(histData.docking[0]);
+      }
+      // Auto-select latest prediction if present
+      if (histData.predictions.length > 0 && !activePrediction) {
+        setActivePrediction(histData.predictions[0]);
       }
 
       const statsRes = await fetch("/api/stats");
-      if (statsRes.ok) {
-        const statsData = await statsRes.json();
-        setStats(statsData);
-        safeStorage.setItem("biopharma_stats", JSON.stringify(statsData));
+      if (!statsRes.ok) {
+        throw new Error(`Failed to fetch stats (status ${statsRes.status})`);
       }
+      const statsData = await statsRes.json();
+      setStats(statsData);
+      safeStorage.setItem("biopharma_stats", JSON.stringify(statsData));
     } catch (err) {
       console.error("Failed to fetch initial data, loading from local cache:", err);
       const cachedPredictions = safeStorage.getItem("biopharma_predictions");
@@ -631,7 +633,7 @@ Successful docking completion. Interacting residues identified in active site ca
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ drugA, drugB, userId: currentUser?.id }),
           });
-          if (res.ok) break;
+          break; // Connected to server successfully, stop retrying even if response status is not OK
         } catch (err) {
           if (attempt === attempts) {
             throw err; // bubble up to let fallback handle
@@ -646,7 +648,7 @@ Successful docking completion. Interacting residues identified in active site ca
         triggerNotification("AI prediction complete!");
         loadData();
       } else {
-        throw new Error("Prediction API service error or key mismatch");
+        throw new Error(res ? `Server responded with status ${res.status}` : "Prediction API service error or key mismatch");
       }
     } catch (err) {
       console.warn("API Server unreachable, executing local GNN heuristic simulation...");
@@ -691,7 +693,7 @@ Successful docking completion. Interacting residues identified in active site ca
               userId: currentUser?.id,
             }),
           });
-          if (res.ok) break;
+          break; // Connected to server successfully, stop retrying even if response status is not OK
         } catch (err) {
           if (attempt === attempts) {
             throw err; // bubble up to let fallback handle
@@ -715,7 +717,7 @@ Successful docking completion. Interacting residues identified in active site ca
         triggerNotification("Molecular Docking calculation complete!");
         loadData();
       } else {
-        throw new Error("Docking API service error or configuration mismatch");
+        throw new Error(res ? `Server responded with status ${res.status}` : "Docking API service error or configuration mismatch");
       }
     } catch (err) {
       console.warn("Docking Server unreachable, executing local biophysical simulation...");
