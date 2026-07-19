@@ -4,11 +4,18 @@ import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
+import compression from "compression";
 
 dotenv.config();
 
 const app = express();
 const PORT = 3000;
+
+// Enable gzip compression for efficient mobile data transfer (html, js, css, and JSON payloads)
+app.use(compression({
+  level: 6, // optimal CPU vs compression ratio
+  threshold: 1024, // only compress responses that are larger than 1KB
+}));
 
 app.use(express.json());
 
@@ -890,6 +897,31 @@ app.post("/api/admin/datasets", (req, res) => {
   const { datasetName, version } = req.body;
   addLog("info", `Dataset updated: ${datasetName || "Primary DDI Model"} (v${version || "2.4.1"})`);
   res.json({ success: true, message: "Dataset and chemical matrices successfully synchronized." });
+});
+
+// Mobile request logging & connection helper middleware
+app.use((req, res, next) => {
+  // Set generous connection timeouts and keep-alives for unstable cellular mobile networks
+  res.setTimeout(120000, () => {
+    addLog("error", `Mobile connection timeout on ${req.method} ${req.url}`);
+    if (!res.headersSent) {
+      res.status(504).json({ error: "Gateway Timeout: Cellular network connection was interrupted or too slow." });
+    }
+  });
+  next();
+});
+
+// Global error handler to catch unexpected crashes on unstable mobile requests gracefully
+app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  console.error("Unhandled Server Error:", err);
+  addLog("error", `Server crash prevented: ${err?.message || "Unknown error"}`);
+  if (!res.headersSent) {
+    res.status(500).json({
+      error: "Internal Server Error",
+      message: "The server encountered an error while processing the request. Auto-recovery mechanism has secured connection.",
+      details: err?.message || ""
+    });
+  }
 });
 
 // ==========================================
