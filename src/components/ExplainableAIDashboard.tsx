@@ -5,9 +5,10 @@ import { ShieldAlert, Activity, CheckCircle, Info, BookOpen } from "lucide-react
 interface ExplainableAIDashboardProps {
   prediction: Prediction;
   isDark?: boolean;
+  isMobileCompact?: boolean;
 }
 
-export default function ExplainableAIDashboard({ prediction, isDark = false }: ExplainableAIDashboardProps) {
+export default function ExplainableAIDashboard({ prediction, isDark = false, isMobileCompact = false }: ExplainableAIDashboardProps) {
   const getSeverityStyles = (sev: Prediction["severity"]) => {
     switch (sev) {
       case "Contraindicated":
@@ -53,11 +54,11 @@ export default function ExplainableAIDashboard({ prediction, isDark = false }: E
   return (
     <div className="space-y-6">
       {/* I. DRUG PROFILE METADATA */}
-      <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 border p-5 rounded-xl shadow-xs transition-colors duration-200 ${
+      <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "md:grid-cols-2"} gap-4 border p-5 rounded-xl shadow-xs transition-colors duration-200 ${
         isDark ? "bg-[#18181b] border-zinc-800" : "bg-white border-slate-200"
       }`}>
         {/* Drug A profile */}
-        <div className="space-y-3 border-b pb-4 md:pb-0 md:border-b-0 md:border-r pr-0 md:pr-4 border-slate-200 dark:border-zinc-800">
+        <div className={`space-y-3 border-b pb-4 ${isMobileCompact ? "" : "md:pb-0 md:border-b-0 md:border-r pr-0 md:pr-4"} border-slate-200 dark:border-zinc-800`}>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
             <h4 className={`text-sm font-bold tracking-tight uppercase ${isDark ? "text-slate-100" : "text-slate-900"}`}>
@@ -81,7 +82,7 @@ export default function ExplainableAIDashboard({ prediction, isDark = false }: E
         </div>
 
         {/* Drug B profile */}
-        <div className="space-y-3 pl-0 md:pl-4">
+        <div className={`space-y-3 ${isMobileCompact ? "pl-0" : "pl-0 md:pl-4"}`}>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-500" />
             <h4 className={`text-sm font-bold tracking-tight uppercase ${isDark ? "text-slate-100" : "text-slate-900"}`}>
@@ -106,10 +107,10 @@ export default function ExplainableAIDashboard({ prediction, isDark = false }: E
       </div>
 
       {/* II. CLINICAL RISK EVALUATION PARAMETERS (BENTO-STYLE) */}
-      <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 border p-5 rounded-xl shadow-xs transition-colors duration-200 ${
+      <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "md:grid-cols-3"} gap-6 border p-5 rounded-xl shadow-xs transition-colors duration-200 ${
         isDark ? "bg-[#18181b] border-zinc-800" : "bg-white border-slate-200"
       }`}>
-        <div className="md:col-span-3 pb-3 border-b border-slate-200 dark:border-zinc-850 flex items-center gap-2">
+        <div className={`${isMobileCompact ? "" : "md:col-span-3"} pb-3 border-b border-slate-200 dark:border-zinc-850 flex items-center gap-2`}>
           <ShieldAlert size={16} className="text-red-500" />
           <h4 className={`text-xs font-mono font-semibold tracking-wider uppercase ${isDark ? "text-slate-200" : "text-slate-850"}`}>
             CLINICAL RISK EVALUATION PARAMETERS
@@ -226,7 +227,7 @@ export default function ExplainableAIDashboard({ prediction, isDark = false }: E
         </div>
 
         {/* Row for Specific Mechanisms, Clinical Effects and Monitoring Advice */}
-        <div className={`md:col-span-3 pt-4 border-t grid grid-cols-1 md:grid-cols-3 gap-6 text-xs ${isDark ? "border-zinc-800" : "border-slate-100"}`}>
+        <div className={`${isMobileCompact ? "" : "md:col-span-3"} pt-4 border-t grid grid-cols-1 ${isMobileCompact ? "" : "md:grid-cols-3"} gap-6 text-xs ${isDark ? "border-zinc-800" : "border-slate-100"}`}>
           <div>
             <span className={`block text-3xs font-mono uppercase tracking-wider mb-2 ${isDark ? "text-slate-500" : "text-slate-400"}`}>Mechanisms Checklist</span>
             {prediction.mechanismsList && prediction.mechanismsList.length > 0 ? (

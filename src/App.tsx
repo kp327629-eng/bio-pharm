@@ -108,6 +108,10 @@ export default function App() {
   // Notification system
   const [notification, setNotification] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
+  // Mobile-compact mode layout states
+  const [isMobileCompact, setIsMobileCompact] = useState<boolean>(false);
+  const [manualMobileOverride, setManualMobileOverride] = useState<boolean | null>(null);
+
   const triggerNotification = (message: string, type: "success" | "error" = "success") => {
     setNotification({ message, type });
     setTimeout(() => setNotification(null), 4000);
@@ -200,6 +204,19 @@ export default function App() {
       loadData();
     }
   }, [currentUser]);
+
+  // Window resize handler for automatic Mobile-Compact Mode
+  useEffect(() => {
+    const handleResize = () => {
+      const isCompact = window.innerWidth < 768;
+      if (manualMobileOverride === null) {
+        setIsMobileCompact(isCompact);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [manualMobileOverride]);
 
   // Auth Submit Handlers
   const handleLogin = async (e: React.FormEvent) => {
@@ -1165,9 +1182,9 @@ Successful docking completion. Interacting residues identified in active site ca
                   </div>
 
                   {/* Main Grid: Info Cards + Activity logs */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "lg:grid-cols-3"} gap-6`}>
                     {/* Welcome / Guide Column */}
-                    <div className="lg:col-span-2 space-y-6">
+                    <div className={`${isMobileCompact ? "" : "lg:col-span-2"} space-y-6`}>
                       <div className={`border p-6 rounded-2xl space-y-4 shadow-xs transition-colors duration-200 ${
                         isDark ? "bg-[#18181b] border-zinc-800 text-slate-200" : "bg-white border-slate-200 text-slate-800"
                       }`}>
@@ -1215,7 +1232,7 @@ Successful docking completion. Interacting residues identified in active site ca
                     </div>
 
                     {/* History Column */}
-                    <div className="lg:col-span-1 space-y-6">
+                    <div className={`${isMobileCompact ? "" : "lg:col-span-1"} space-y-6`}>
                       <div className={`p-5 rounded-2xl flex flex-col h-[520px] shadow-xs border transition-colors duration-200 ${
                         isDark ? "bg-[#18181b] border-zinc-800 text-slate-200" : "bg-white border-slate-200 text-slate-800"
                       }`}>
@@ -1333,9 +1350,9 @@ Successful docking completion. Interacting residues identified in active site ca
 
               {/* TAB 2: GNN DDI PREDICTOR */}
               {activeTab === "predict" && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "lg:grid-cols-3"} gap-6`}>
                   {/* Form input */}
-                  <div className="lg:col-span-1 space-y-6">
+                  <div className={`${isMobileCompact ? "" : "lg:col-span-1"} space-y-6`}>
                     <div className={`p-5 rounded-2xl space-y-4 shadow-xs border transition-colors duration-200 ${
                       isDark ? "bg-[#18181b] border-zinc-800 text-slate-200" : "bg-white border-slate-200 text-slate-850"
                     }`}>
@@ -1415,7 +1432,7 @@ Successful docking completion. Interacting residues identified in active site ca
                   </div>
 
                   {/* Prediction Results */}
-                  <div className="lg:col-span-2">
+                  <div className={isMobileCompact ? "" : "lg:col-span-2"}>
                     {predictLoading ? (
                       <div className={`border rounded-2xl p-12 text-center flex flex-col items-center justify-center space-y-4 h-[420px] shadow-xs transition-colors duration-200 ${
                         isDark ? "bg-[#18181b] border-zinc-800 text-slate-200" : "bg-white border-slate-200 text-slate-800"
@@ -1445,7 +1462,7 @@ Successful docking completion. Interacting residues identified in active site ca
                             <span>Export Report (PDF)</span>
                           </button>
                         </div>
-                        <ExplainableAIDashboard prediction={activePrediction} isDark={isDark} />
+                        <ExplainableAIDashboard prediction={activePrediction} isDark={isDark} isMobileCompact={isMobileCompact} />
                       </div>
                     ) : (
                       <div className={`border rounded-2xl p-12 text-center font-mono text-xs flex flex-col items-center justify-center space-y-3 h-[420px] shadow-xs transition-colors duration-200 ${
@@ -1461,9 +1478,9 @@ Successful docking completion. Interacting residues identified in active site ca
 
               {/* TAB 3: AUTODOCK VINA DOCKING */}
               {activeTab === "docking" && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "lg:grid-cols-3"} gap-6`}>
                   {/* Grid Box / Select protein and ligand */}
-                  <div className="lg:col-span-1 space-y-6">
+                  <div className={`${isMobileCompact ? "" : "lg:col-span-1"} space-y-6`}>
                     <div className={`border p-5 rounded-2xl space-y-4 shadow-xs transition-colors duration-200 ${
                       isDark ? "bg-[#18181b] border-zinc-800 text-slate-100" : "bg-white border-slate-200 text-slate-800"
                     }`}>
@@ -1606,7 +1623,7 @@ Successful docking completion. Interacting residues identified in active site ca
                   </div>
 
                   {/* Terminal Outputs / Visualizations */}
-                  <div className="lg:col-span-2 space-y-6">
+                  <div className={`${isMobileCompact ? "" : "lg:col-span-2"} space-y-6`}>
                     {dockingLoading ? (
                       <div className="bg-white border border-slate-200 rounded-2xl flex flex-col h-[480px] overflow-hidden shadow-xs">
                         {/* Progress Bar */}
@@ -1810,9 +1827,9 @@ Successful docking completion. Interacting residues identified in active site ca
 
                         {/* SUB-TAB 2: 3D & 2D SIMULATOR */}
                         {dockingSubTab === "visualizer" && (
-                          <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 animate-fadeIn">
+                          <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "xl:grid-cols-5"} gap-6 animate-fadeIn`}>
                             {/* 3D Molecule Visualizer - 3 Columns width */}
-                            <div className="xl:col-span-3 space-y-2">
+                            <div className={`${isMobileCompact ? "" : "xl:col-span-3"} space-y-2`}>
                               <span className="text-2xs font-mono font-bold tracking-wider text-slate-400 block">I. THREE-DIMENSIONAL CONFORMATION MODEL</span>
                               <MoleculeViewer3D
                                 structures={activeDocking.structures}
@@ -1824,7 +1841,7 @@ Successful docking completion. Interacting residues identified in active site ca
                             </div>
 
                             {/* 2D Interaction Ring Map - 2 Columns width */}
-                            <div className="xl:col-span-2 space-y-2 flex flex-col">
+                            <div className={`${isMobileCompact ? "" : "xl:col-span-2"} space-y-2 flex flex-col`}>
                               <span className="text-2xs font-mono font-bold tracking-wider text-slate-400 block">II. TWO-DIMENSIONAL POLAR GRAPH INTERACTION MAP</span>
                               <div className={`border rounded-xl p-4 flex flex-col flex-grow relative shadow-xs transition-colors duration-200 select-none ${
                                 isDark ? "bg-[#18181b] border-zinc-800" : "bg-white border-slate-200"
@@ -2664,7 +2681,7 @@ Successful docking completion. Interacting residues identified in active site ca
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "md:grid-cols-2"} gap-6`}>
                     {/* List of Predictions */}
                     <div className={`p-5 rounded-2xl space-y-4 shadow-xs border transition-colors duration-200 ${
                       isDark ? "bg-[#18181b] border-zinc-800" : "bg-white border-slate-200"
@@ -2742,10 +2759,10 @@ Successful docking completion. Interacting residues identified in active site ca
               )}
 
               {/* TAB 5: KNOWLEDGE BASE */}
-              {activeTab === "kb" && <KnowledgeBase isDark={isDark} />}
+              {activeTab === "kb" && <KnowledgeBase isDark={isDark} isMobileCompact={isMobileCompact} />}
 
               {/* TAB 6: ADMIN CONSOLE */}
-              {activeTab === "admin" && <AdminPanel isDark={isDark} />}
+              {activeTab === "admin" && <AdminPanel isDark={isDark} isMobileCompact={isMobileCompact} />}
             </main>
 
             {/* Platform footer */}

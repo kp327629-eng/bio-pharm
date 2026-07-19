@@ -91,9 +91,10 @@ interface LogEntry {
 
 interface DockingBenchmarkProps {
   isDark?: boolean;
+  isMobileCompact?: boolean;
 }
 
-export default function DockingBenchmark({ isDark = false }: DockingBenchmarkProps) {
+export default function DockingBenchmark({ isDark = false, isMobileCompact = false }: DockingBenchmarkProps) {
   // Config state
   const [selectedAlgos, setSelectedAlgos] = useState<string[]>(["vina", "ledock", "diffdock"]);
   const [selectedTargets, setSelectedTargets] = useState<string[]>(["6lu7", "1m17"]);
@@ -311,9 +312,9 @@ export default function DockingBenchmark({ isDark = false }: DockingBenchmarkPro
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "xl:grid-cols-12"} gap-6`}>
         {/* Controls (Left Panel) */}
-        <div className="xl:col-span-5 space-y-6">
+        <div className={`${isMobileCompact ? "" : "xl:col-span-5"} space-y-6`}>
           <div className={`border p-5 rounded-2xl space-y-5 shadow-xs transition-colors duration-200 ${
             isDark ? "bg-zinc-950 border-zinc-800" : "bg-white border-zinc-200"
           }`}>
@@ -438,7 +439,7 @@ export default function DockingBenchmark({ isDark = false }: DockingBenchmarkPro
         </div>
 
         {/* Console / Results (Right Panel) */}
-        <div className="xl:col-span-7 flex flex-col">
+        <div className={`${isMobileCompact ? "" : "xl:col-span-7"} flex flex-col`}>
           {status === "idle" && (
             <div className={`border p-8 rounded-2xl flex flex-col items-center justify-center text-center flex-grow shadow-xs min-h-[500px] transition-colors duration-200 ${
               isDark ? "bg-zinc-950 border-zinc-800" : "bg-white border-zinc-200"

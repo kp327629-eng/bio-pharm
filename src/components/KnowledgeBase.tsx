@@ -3,15 +3,16 @@ import { Book, Database, Cpu, Activity, ShieldCheck, ChevronRight, HelpCircle, F
 
 interface KnowledgeBaseProps {
   isDark?: boolean;
+  isMobileCompact?: boolean;
 }
 
-export default function KnowledgeBase({ isDark = false }: KnowledgeBaseProps) {
+export default function KnowledgeBase({ isDark = false, isMobileCompact = false }: KnowledgeBaseProps) {
   const [activeTab, setActiveTab] = useState<"database" | "ai_model" | "docking" | "roadmap" | "security" | "manual">("database");
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "lg:grid-cols-4"} gap-6`}>
       {/* Side selector */}
-      <div className="lg:col-span-1 space-y-2">
+      <div className={`${isMobileCompact ? "" : "lg:col-span-1"} space-y-2`}>
         <div className={`text-3xs font-mono tracking-widest px-3 mb-2 uppercase font-bold ${
           isDark ? "text-zinc-500" : "text-zinc-400"
         }`}>KNOWLEDGE DOMAINS</div>
@@ -63,7 +64,7 @@ export default function KnowledgeBase({ isDark = false }: KnowledgeBaseProps) {
       </div>
 
       {/* Main Content Area */}
-      <div className={`lg:col-span-3 border rounded-xl p-6 shadow-sm overflow-hidden min-h-[500px] transition-colors duration-200 ${
+      <div className={`${isMobileCompact ? "" : "lg:col-span-3"} border rounded-xl p-6 shadow-sm overflow-hidden min-h-[500px] transition-colors duration-200 ${
         isDark ? "bg-zinc-950 border-zinc-800" : "bg-white border-zinc-200"
       }`}>
         {/* TAB 1: DATABASE DESIGN */}

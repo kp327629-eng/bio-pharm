@@ -5,9 +5,10 @@ import DockingBenchmark from "./DockingBenchmark";
 
 interface AdminPanelProps {
   isDark?: boolean;
+  isMobileCompact?: boolean;
 }
 
-export default function AdminPanel({ isDark = false }: AdminPanelProps) {
+export default function AdminPanel({ isDark = false, isMobileCompact = false }: AdminPanelProps) {
   const [logs, setLogs] = useState<SystemLog[]>([]);
   const [exhaustiveness, setExhaustiveness] = useState<number>(8);
   const [modelType, setModelType] = useState<string>("gemini-3.5-flash");
@@ -68,9 +69,9 @@ export default function AdminPanel({ isDark = false }: AdminPanelProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className={`grid grid-cols-1 ${isMobileCompact ? "" : "lg:grid-cols-3"} gap-6`}>
         {/* Controls Column */}
-        <div className="lg:col-span-1 space-y-6">
+        <div className={`${isMobileCompact ? "" : "lg:col-span-1"} space-y-6`}>
           {/* Configuration Card */}
           <div className={`border p-5 rounded-xl space-y-4 shadow-sm transition-colors duration-200 ${
             isDark ? "bg-[#18181b] border-zinc-800" : "bg-white border-slate-200"
@@ -155,7 +156,7 @@ export default function AdminPanel({ isDark = false }: AdminPanelProps) {
         </div>
 
         {/* Live Terminal logs Column */}
-        <div className="lg:col-span-2 flex flex-col">
+        <div className={`${isMobileCompact ? "" : "lg:col-span-2"} flex flex-col`}>
           <div className={`border rounded-xl overflow-hidden flex flex-col flex-grow shadow-sm transition-colors duration-200 ${
             isDark ? "bg-zinc-950 border-zinc-800" : "bg-white border-slate-200"
           }`}>
@@ -229,7 +230,7 @@ export default function AdminPanel({ isDark = false }: AdminPanelProps) {
             Configure docking engines, select target proteins from active libraries, and evaluate overall docking accuracy, speed, and binding affinity metrics in an interactive dashboard.
           </p>
         </div>
-        <DockingBenchmark isDark={isDark} />
+        <DockingBenchmark isDark={isDark} isMobileCompact={isMobileCompact} />
       </div>
     </div>
   );
