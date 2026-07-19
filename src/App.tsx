@@ -29,17 +29,35 @@ import KnowledgeBase from "./components/KnowledgeBase";
 import AdminPanel from "./components/AdminPanel";
 import { generateReportHtml, getEnrichedInteractions } from "./utils/reportGenerator";
 
+const safeStorage = {
+  getItem: (key: string): string | null => {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      console.warn("Storage access blocked by sandbox:", e);
+      return null;
+    }
+  },
+  setItem: (key: string, value: string): void => {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      console.warn("Storage write blocked by sandbox:", e);
+    }
+  }
+};
+
 export default function App() {
   // Theme state: defaults to dark (lightly dark theme) for premium comfort
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-    return (localStorage.getItem("theme") as "light" | "dark") || "dark";
+    return (safeStorage.getItem("theme") as "light" | "dark") || "dark";
   });
   const isDark = theme === "dark";
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
-    localStorage.setItem("theme", next);
+    safeStorage.setItem("theme", next);
   };
 
   // Auth state
@@ -127,8 +145,8 @@ export default function App() {
         setDockingHistory(histData.docking);
 
         // Save to cache
-        localStorage.setItem("biopharma_predictions", JSON.stringify(histData.predictions));
-        localStorage.setItem("biopharma_docking", JSON.stringify(histData.docking));
+        safeStorage.setItem("biopharma_predictions", JSON.stringify(histData.predictions));
+        safeStorage.setItem("biopharma_docking", JSON.stringify(histData.docking));
 
         // Auto-select latest docking for visualization if present
         if (histData.docking.length > 0 && !activeDocking) {
@@ -144,13 +162,13 @@ export default function App() {
       if (statsRes.ok) {
         const statsData = await statsRes.json();
         setStats(statsData);
-        localStorage.setItem("biopharma_stats", JSON.stringify(statsData));
+        safeStorage.setItem("biopharma_stats", JSON.stringify(statsData));
       }
     } catch (err) {
       console.error("Failed to fetch initial data, loading from local cache:", err);
-      const cachedPredictions = localStorage.getItem("biopharma_predictions");
-      const cachedDocking = localStorage.getItem("biopharma_docking");
-      const cachedStats = localStorage.getItem("biopharma_stats");
+      const cachedPredictions = safeStorage.getItem("biopharma_predictions");
+      const cachedDocking = safeStorage.getItem("biopharma_docking");
+      const cachedStats = safeStorage.getItem("biopharma_stats");
 
       if (cachedPredictions && cachedDocking) {
         const parsedPred = JSON.parse(cachedPredictions);
@@ -187,9 +205,9 @@ export default function App() {
         };
         setStats(initialStats);
         
-        localStorage.setItem("biopharma_predictions", JSON.stringify(preds));
-        localStorage.setItem("biopharma_docking", JSON.stringify(docks));
-        localStorage.setItem("biopharma_stats", JSON.stringify(initialStats));
+        safeStorage.setItem("biopharma_predictions", JSON.stringify(preds));
+        safeStorage.setItem("biopharma_docking", JSON.stringify(docks));
+        safeStorage.setItem("biopharma_stats", JSON.stringify(initialStats));
         
         triggerNotification("Off-grid workspace active. Pre-populated clinical templates loaded.", "success");
       }
@@ -638,7 +656,7 @@ Successful docking completion. Interacting residues identified in active site ca
       // Save locally to history state and local storage cache
       const updatedHistory = [localPred, ...predictionsHistory];
       setPredictionsHistory(updatedHistory);
-      localStorage.setItem("biopharma_predictions", JSON.stringify(updatedHistory));
+      safeStorage.setItem("biopharma_predictions", JSON.stringify(updatedHistory));
 
       triggerNotification("Cellular latency detected. Simulation computed locally.", "success");
     } finally {
@@ -716,7 +734,7 @@ Successful docking completion. Interacting residues identified in active site ca
       // Save locally to history state and local storage cache
       const updatedHistory = [localDock, ...dockingHistory];
       setDockingHistory(updatedHistory);
-      localStorage.setItem("biopharma_docking", JSON.stringify(updatedHistory));
+      safeStorage.setItem("biopharma_docking", JSON.stringify(updatedHistory));
 
       triggerNotification("Mobile network dropped. Docking computed locally.", "success");
     } finally {

@@ -19,6 +19,18 @@ app.use(compression({
 
 app.use(express.json());
 
+// Mobile request logging & connection helper middleware
+app.use((req, res, next) => {
+  // Set generous connection timeouts and keep-alives for unstable cellular mobile networks
+  res.setTimeout(120000, () => {
+    addLog("error", `Mobile connection timeout on ${req.method} ${req.url}`);
+    if (!res.headersSent) {
+      res.status(504).json({ error: "Gateway Timeout: Cellular network connection was interrupted or too slow." });
+    }
+  });
+  next();
+});
+
 // Initialize Gemini API Client
 const geminiApiKey = process.env.GEMINI_API_KEY || "";
 const ai = new GoogleGenAI({
@@ -897,18 +909,6 @@ app.post("/api/admin/datasets", (req, res) => {
   const { datasetName, version } = req.body;
   addLog("info", `Dataset updated: ${datasetName || "Primary DDI Model"} (v${version || "2.4.1"})`);
   res.json({ success: true, message: "Dataset and chemical matrices successfully synchronized." });
-});
-
-// Mobile request logging & connection helper middleware
-app.use((req, res, next) => {
-  // Set generous connection timeouts and keep-alives for unstable cellular mobile networks
-  res.setTimeout(120000, () => {
-    addLog("error", `Mobile connection timeout on ${req.method} ${req.url}`);
-    if (!res.headersSent) {
-      res.status(504).json({ error: "Gateway Timeout: Cellular network connection was interrupted or too slow." });
-    }
-  });
-  next();
 });
 
 // Global error handler to catch unexpected crashes on unstable mobile requests gracefully
