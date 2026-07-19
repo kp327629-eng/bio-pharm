@@ -161,6 +161,33 @@ export default function App() {
           setActivePrediction(parsedPred[0]);
         }
         triggerNotification("Loaded historical runs from mobile cache.", "success");
+      } else {
+        // Build sample dataset if cache is completely empty on mobile API load error
+        const defaultPred = generateLocalPrediction("Sildenafil", "Nitroglycerin");
+        const defaultPred2 = generateLocalPrediction("Warfarin", "Aspirin");
+        const defaultDock = generateLocalDocking("6LU7", "Ritonavir", { x: -10.5, y: 12.3, z: 68.1, sizeX: 20, sizeY: 20, sizeZ: 20 });
+        
+        const preds = [defaultPred, defaultPred2];
+        const docks = [defaultDock];
+        
+        setPredictionsHistory(preds);
+        setDockingHistory(docks);
+        setActivePrediction(defaultPred);
+        setActiveDocking(defaultDock);
+        
+        const initialStats = {
+          totalPredictions: 2,
+          totalDocking: 1,
+          severeCount: 2,
+          averageAffinity: defaultDock.bindingAffinity,
+        };
+        setStats(initialStats);
+        
+        localStorage.setItem("biopharma_predictions", JSON.stringify(preds));
+        localStorage.setItem("biopharma_docking", JSON.stringify(docks));
+        localStorage.setItem("biopharma_stats", JSON.stringify(initialStats));
+        
+        triggerNotification("Off-grid workspace active. Pre-populated clinical templates loaded.", "success");
       }
       if (cachedStats) {
         setStats(JSON.parse(cachedStats));
@@ -223,8 +250,18 @@ export default function App() {
     setAuthMode("login");
   };
 
+  const enterOfflineMode = () => {
+    setCurrentUser({
+      id: "u_offline",
+      email: "kp327629@gmail.com",
+      name: "Dr. K. Patel (Offline Mode)",
+      role: "Senior Bioinformatics Fellow",
+    });
+    triggerNotification("Offline Workspace initialized. Using local predictive engines.", "success");
+  };
+
   // Local offline/mobile prediction generator
-  const generateLocalPrediction = (dAname: string, dBname: string): Prediction => {
+  function generateLocalPrediction(dAname: string, dBname: string): Prediction {
     const dA = dAname.trim().toLowerCase();
     const dB = dBname.trim().toLowerCase();
     
@@ -368,7 +405,7 @@ export default function App() {
   };
 
   // Local offline/mobile molecular docking structure generator
-  const generateLocalDocking = (pId: string, lId: string, box: GridBox): DockingRun => {
+  function generateLocalDocking(pId: string, lId: string, box: GridBox): DockingRun {
     const proteinAtoms: any[] = [];
     const ligandAtoms: any[] = [];
     const bonds: any[] = [];
@@ -574,8 +611,7 @@ Successful docking completion. Interacting residues identified in active site ca
         triggerNotification("AI prediction complete!");
         loadData();
       } else {
-        const errData = res ? await res.json() : { error: "Prediction service failed." };
-        triggerNotification(errData.error || "Prediction failed.", "error");
+        throw new Error("Prediction API service error or key mismatch");
       }
     } catch (err) {
       console.warn("API Server unreachable, executing local GNN heuristic simulation...");
@@ -644,8 +680,7 @@ Successful docking completion. Interacting residues identified in active site ca
         triggerNotification("Molecular Docking calculation complete!");
         loadData();
       } else {
-        const errData = res ? await res.json() : { error: "Docking service failed." };
-        triggerNotification(errData.error || "Docking simulation failed.", "error");
+        throw new Error("Docking API service error or configuration mismatch");
       }
     } catch (err) {
       console.warn("Docking Server unreachable, executing local biophysical simulation...");
@@ -905,6 +940,13 @@ Successful docking completion. Interacting residues identified in active site ca
                   </div>
                   <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs font-mono transition shadow-xs cursor-pointer">
                     SECURE INGRESS
+                  </button>
+                  <button
+                    type="button"
+                    onClick={enterOfflineMode}
+                    className="w-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs font-mono transition shadow-xs cursor-pointer"
+                  >
+                    PROCEED TO OFFLINE WORKSPACE
                   </button>
                   <div className="flex justify-between items-center text-3xs font-mono text-slate-500 pt-2">
                     <button type="button" onClick={() => setAuthMode("register")} className="hover:text-blue-600 cursor-pointer">Request Registration</button>
